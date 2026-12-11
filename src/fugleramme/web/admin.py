@@ -16,7 +16,7 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined
 from markupsafe import Markup
 from PIL.ImageFont import FreeTypeFont
 
-from .. import __version__, birdweather, modes, updates
+from .. import __version__, birdweather, modes, photos, updates
 from ..api import probe
 from ..config import (
     BIRDNET_PORT,
@@ -43,9 +43,7 @@ from ..languages import (
 )
 from ..modes import MODES
 from ..names import (
-    available_styles,
-    image_for,
-    normalize,
+    display_styles,
     origin_of,
     perch_regions,
     perches_for,
@@ -249,17 +247,24 @@ def refused(changes: dict) -> str:
     return ""
 
 
-def subjects(ctx: modes.Context) -> list[tuple[str, str | None, str]]:
+Subject = tuple[str, str | photos.Photo | None, str]
+
+
+def subjects(ctx: modes.Context) -> list[Subject]:
     """What the current mode's page is about, each with the plate its artwork
     was cut from - None when it has none to draw - and the plate's citation."""
-    rows: list[tuple[str, str | None, str]] = []
+    rows: list[Subject] = []
     for name in modes.subjects(ctx):
-        pick = image_for(name, ctx.images_dir, ctx.style, ctx.day)
+        if ctx.style == photos.STYLE:
+            photo = ctx.photo(name)
+            rows.append((name, photo, photo.attribution_url if photo else ""))
+            continue
+        pick = ctx.image(name)
         if not pick:
             rows.append((name, None, ""))
             continue
         # Unlisted (a hand-filled style keeps no manifest): name the style itself.
-        rows.append((name, source_of(pick) or ctx.style, origin_of(pick)))
+        rows.append((name, _display_name(source_of(pick) or ctx.style), origin_of(pick)))
     return rows
 
 
@@ -269,7 +274,7 @@ def perch_credit(ctx: modes.Context) -> tuple[str, str] | None:
     perch = modes.perch(ctx)
     if perch is None:
         return None
-    return _display_name(source_of(perch) or ctx.style), origin_of(perch)
+    return _display_name(source_of(perch) or ctx.perch_style), origin_of(perch)
 
 
 # What a shipped style is offered under, as the head of its ATTRIBUTION.md says.
@@ -315,24 +320,28 @@ def info(ctx: modes.Context, settings: Settings) -> str:
     and how the page chose them. It is open to anyone the page is, so it says
     nothing of the detector."""
     drawn = [(name, source, url) for name, source, url in subjects(ctx) if source is not None]
+    if not drawn and ctx.pending_photos:
+        raise photos.Pending("Waiting for photographs for this page")
+    perch = perch_credit(ctx) if not drawn else None
+    style = ctx.perch_style if perch else ctx.style
     terms = None
-    if ctx.style in TERMS:
+    if style in TERMS:
         terms = (
-            f"{_display_name(ctx.style)} artwork, {TERMS[ctx.style]}",
-            f"{REPO_HTTPS_URL.removesuffix('.git')}/blob/main/assets/artwork/{ctx.style}/ATTRIBUTION.md",
+            f"{_display_name(style)} artwork, {TERMS[style]}",
+            f"{REPO_HTTPS_URL.removesuffix('.git')}/blob/main/assets/artwork/{style}/ATTRIBUTION.md",
         )
     if not modes.mode_of(ctx.mode).windowed:
         what, number = ABOUT[ctx.mode]
         if not drawn:
-            return str(_ROWS.info(what, "", [], [], perch_credit(ctx), terms))
+            return str(_ROWS.info(what, "", [], [], perch, terms))
         name, source, url = drawn[0]
         label = ctx.namer.parts(name)[0]
-        credit = (_display_name(source), url)
+        credit = (source, url)
         return str(_ROWS.info(label, "", [what, number(ctx)], [], credit, terms))
     heard = by_species(ctx.source.species_since(ctx.lookback_hours))
     rows = sorted(
         (
-            (ctx.namer.parts(name)[0], _display_name(source), url, heard.get(name, 0))
+            (ctx.namer.parts(name)[0], source, url, heard.get(name, 0))
             for name, source, url in drawn
         ),
         key=lambda row: (-row[3], row[0]),
@@ -342,14 +351,17 @@ def info(ctx: modes.Context, settings: Settings) -> str:
     # Only a limit that is reached says anything about the page.
     full = ctx.species_limit != NO_LIMIT and len(rows) >= ctx.species_limit
     ranked = RANKINGS[ctx.ranking].lower() if full else ""
-    return str(_ROWS.info(heading, ranked, [], rows, None if rows else perch_credit(ctx), terms))
+    return str(_ROWS.info(heading, ranked, [], rows, perch, terms))
 
 
 def missing(ctx: modes.Context) -> list[tuple[str, int]]:
     """Every species the station has ever heard that this style cannot draw,
     with its detection count, most heard first."""
-    keys = ctx.drawable()
-    return [(name, n) for name, n in ctx.source.species_since(0) if normalize(name) not in keys]
+    # This report requests missing illustrations from the project's artists.
+    if ctx.style == photos.STYLE:
+        return []
+    drawable = ctx.drawable()
+    return [(name, n) for name, n in ctx.source.species_since(0) if not drawable(name)]
 
 
 def missing_text(rows: list[tuple[str, int]]) -> str:
@@ -470,18 +482,13 @@ def _status_row(settings: Settings, reading: bool, names_failure: str) -> tuple[
 
 
 def _species_rows(
-    species: list[tuple[str, str | None, str]], name_of: Namer
-) -> list[tuple[str, str, str | None, str]]:
+    species: list[Subject], name_of: Namer
+) -> list[tuple[str, str, str | photos.Photo | None, str]]:
     """`subjects` as rows.species lists them: the plate by its display name."""
-    return [
-        (name, name_of.inline(name), None if source is None else _display_name(source), url)
-        for name, source, url in species
-    ]
+    return [(name, name_of.inline(name), source, url) for name, source, url in species]
 
 
-def species_html(
-    species: list[tuple[str, str | None, str]], name_of: Namer, perch: tuple[str, str] | None
-) -> str:
+def species_html(species: list[Subject], name_of: Namer, perch: tuple[str, str] | None) -> str:
     return str(_ROWS.species(_species_rows(species, name_of), perch))
 
 
@@ -667,7 +674,7 @@ def display_tab(
     limited = settings.species_limit != NO_LIMIT
     count = settings.species_limit if limited else DEFAULT_LIMIT
     said = face_notes.get(settings.label_font, {})
-    regions = perch_regions(ctx.images_dir, ctx.style)
+    regions = perch_regions(ctx.images_dir, ctx.perch_style)
     return _render(
         "display.html",
         settings=settings,
@@ -687,11 +694,14 @@ def display_tab(
         face_note=said.get(settings.primary_language) or said.get(settings.secondary_language, ""),
         fonts=[(key, font[0]) for key, font in FONTS.items()],
         label_sizes=[(key, size[0]) for key, size in LABEL_SIZES.items()],
-        styles=[(style, _display_name(style)) for style in available_styles(ctx.images_dir)],
+        styles=[
+            (key, "Photo" if key == photos.STYLE else _display_name(key))
+            for key in display_styles(ctx.images_dir)
+        ],
         style=ctx.style,
         perch_regions=regions,
         picked_regions=settings.perch_regions.split(", ") if settings.perch_regions else [],
-        perch_total=len(perches_for(ctx.images_dir, ctx.style)),
+        perch_total=len(perches_for(ctx.images_dir, ctx.perch_style)),
     )
 
 
@@ -747,6 +757,7 @@ def detector_tab(
         row=row,
         outage=outage,
         latest=latest,
+        show_missing=settings.style != photos.STYLE,
         missing=without,
         missing_text=missing_text(without),
         issue_url=issue_url(without),
@@ -809,13 +820,20 @@ def page(
         {code for code, _ in languages} | {settings.primary_language, settings.secondary_language}
     )
     names_failure = catalog_failure()
+    photo_outage = False
     try:
-        latest, rows, without = ctx.source.latest(), subjects(ctx), missing(ctx)
+        latest = ctx.source.latest()
+        rows, without = subjects(ctx), missing(ctx)
         perch = perch_credit(ctx)
+    except photos.PhotoUnavailable:
+        photo_outage = True
+        rows, without, perch = None, [], None
     except Unavailable:
         latest, rows, without, perch = None, None, [], None
-    detector_state, detector_row = _status_row(settings, rows is not None, names_failure)
-    outage = "" if rows is not None else _outage(detector_state)
+    detector_state, detector_row = _status_row(
+        settings, rows is not None or photo_outage, names_failure
+    )
+    outage = "" if rows is not None or photo_outage else _outage(detector_state)
     heard = (ctx.namer.inline(latest.scientific_name), latest.detected_at) if latest else None
     birdnet_url, birdnet_port = birdnet_link(
         settings.detector_address, settings.detector_kind, settings.detector_public_url
@@ -827,7 +845,7 @@ def page(
         nav_stations=_nav_stations(settings),
         species=None if rows is None else _species_rows(rows, ctx.namer),
         perch=perch,
-        outage=outage,
+        outage="Photo provider unavailable" if photo_outage else outage,
         display=display_tab(ctx, settings, languages, names_failure, face_notes),
         frame=frame_tab(settings, panel_size, detected),
         detector=detector_tab(settings, detector_row, outage, heard, without, refused, stations),

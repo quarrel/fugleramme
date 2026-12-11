@@ -22,7 +22,7 @@ import threading
 import time
 from dataclasses import replace
 
-from . import __version__, buttons, languages, modes, taxa, updates, wifi
+from . import __version__, buttons, languages, modes, photos, taxa, updates, wifi
 from .api import Configured
 from .config import Config
 from .languages import namer
@@ -267,11 +267,14 @@ def run(config: Config) -> None:
             under_test(settings, test),
             name_of,
             size,
+            data_dir=config.config_path.parent,
             textured=False,
             panel=panel is not None or settings.external_panel,
         )
         try:
-            last_artless = _log_artless(ctx, last_artless)
+            # Online lookups report missing photos as the renderer encounters them.
+            if ctx.style != photos.STYLE:
+                last_artless = _log_artless(ctx, last_artless)
             key = (modes.state_key(ctx), outside, settings.rotation, test is not None)
             # The floor paces the birds alone; a saved setting, or a test starting or
             # ending, goes straight through.
@@ -302,6 +305,8 @@ def run(config: Config) -> None:
             if render_error:
                 log.info("Rendering recovered")
                 render_error = None
+        except photos.Pending:
+            pass  # The download worker will make the page available on a later poll.
         except Unavailable as exc:
             # last_key is left alone, so the page stays on the glass: a detector
             # slow to return after its own update must never blank the frame.

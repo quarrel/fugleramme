@@ -41,7 +41,7 @@ from pathlib import Path
 from typing import ClassVar
 from urllib.parse import parse_qs, urlencode, urlparse
 
-from .. import __version__, buttons, e6, modes, updates, wifi
+from .. import __version__, buttons, e6, modes, photos, updates, wifi
 from ..languages import namer
 from ..panel import Panel, resolution_of, to_glass
 from ..render.fonts import FONTS_DIR, TITLE_CUT
@@ -162,6 +162,20 @@ def _set_cookie(value: str, seconds: int) -> str:
     return f"{COOKIE}={value}; Max-Age={seconds}; Path={BASE_PATH or '/'}; HttpOnly; SameSite=Lax"
 
 
+def _saved_page_or_none(path: Path, scope: bytes) -> bytes | None:
+    """Recover the matching kiosk page, if a complete snapshot is available."""
+    try:
+        saved = path.read_bytes()
+    except FileNotFoundError:
+        return None
+    except OSError as exc:
+        log.warning("Could not read the last kiosk page: %s", exc)
+        return None
+    if saved[:32] != scope or hashlib.sha256(saved[64:]).digest() != saved[32:64]:
+        return None
+    return saved[64:]
+
+
 def _banded_png(ctx: modes.Context) -> bytes:
     """The kiosk's page under a margin test, rendered past the page cache so the band
     never lands in it."""
@@ -187,8 +201,8 @@ def make_handler(
 
     # Held across requests: an outage must not blank every viewer at once. Tied
     # to the detector that drew it, since another station's birds are not ours.
-    last_page: bytes | None = None
-    last_from = ""
+    last_page: tuple[str, bytes | None, bytes] | None = None
+    snapshot = store.path.parent / "photos" / "last-kiosk.page"
     # The panel page last packed for /frame.e6, the poll it carried, and the frame
     # it was packed from.
     packed: tuple[Frame, int, bytes] | None = None
@@ -441,6 +455,7 @@ def make_handler(
                 settings,
                 namer(settings.primary_language, settings.secondary_language, store.path.parent),
                 settings.web_size(attached),
+                data_dir=store.path.parent,
                 panel=locked,
                 glass=min(attached) if locked and attached else None,
             )
@@ -457,7 +472,7 @@ def make_handler(
             return state if state is not None and state.up else None
 
         def _page_png(self):
-            nonlocal last_page, last_from
+            nonlocal last_page
             shown = self._setup_shown()
             if shown is not None:
                 settings = store.get()
@@ -468,18 +483,33 @@ def make_handler(
                 page.save(buffer, format="PNG")
                 self._send_cached(buffer.getvalue(), "image/png")
                 return
-            if source.base_url != last_from:
-                last_page, last_from = None, source.base_url
+            station = source.base_url
             test = status.testing()
+            ctx = self._context(under_test(store.get(), test))
+            scope = None
+            if ctx.style == photos.STYLE and test is None:
+                scope = hashlib.sha256(repr((station, ctx.resolution, ctx.mode)).encode()).digest()
+            held = last_page
             try:
-                ctx = self._context(under_test(store.get(), test))
-                last_page = modes.png_bytes(ctx) if test is None else _banded_png(ctx)
-            except Unavailable as exc:
-                if last_page is None:
+                png = modes.png_bytes(ctx) if test is None else _banded_png(ctx)
+                if scope and (held is None or held[1] != scope or held[2] is not png):
+                    try:
+                        photos.save_atomic(snapshot, scope + hashlib.sha256(png).digest() + png)
+                    except OSError as exc:
+                        log.warning("Could not save the last kiosk page: %s", exc)
+                if test is None:
+                    last_page = (station, scope, png)
+            except (Unavailable, photos.PhotoUnavailable) as exc:
+                if held and held[0] == station and (scope is None or held[1] == scope):
+                    png = held[2]
+                elif scope and (saved := _saved_page_or_none(snapshot, scope)) is not None:
+                    png = saved
+                    last_page = (station, scope, png)
+                else:
                     raise
                 self.degraded = True
-                note(f"Detector unavailable, serving the last kiosk page ({exc})", True)
-            self._send_cached(last_page, "image/png")
+                note(f"Serving the last kiosk page ({exc})", True)
+            self._send_cached(png, "image/png")
 
         def _preview_png(self):
             # The panel's page where there is one, else the kiosk's.
@@ -570,7 +600,13 @@ def make_handler(
             html = admin.species_html(rows, ctx.namer, admin.perch_credit(ctx))
             self._send(
                 200,
-                json.dumps({"count": len(rows), "html": html}).encode(),
+                json.dumps(
+                    {
+                        "count": len(rows),
+                        "html": html,
+                        **({"pending": True} if ctx.pending_photos else {}),
+                    }
+                ).encode(),
                 JSON,
             )
 
@@ -657,6 +693,9 @@ def make_handler(
                 try:
                     self.ROUTES[route](self)
                     note("", self.degraded)
+                except photos.PhotoUnavailable as exc:
+                    note(f"{route}: {exc}", True)
+                    self._send(503, b"photo provider unavailable", "text/plain")
                 except Unavailable as exc:
                     # The address stays in the log: /state and /collage.png answer
                     # strangers, and which detector this frame reads is not theirs.

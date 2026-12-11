@@ -18,7 +18,7 @@ import io
 import logging
 import threading
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import UTC, datetime, timedelta
 from functools import cache
 from pathlib import Path
@@ -26,11 +26,12 @@ from typing import TYPE_CHECKING
 
 from PIL import Image, ImageOps
 
-from . import wifi
+from . import photos, wifi
+from .config import DEFAULT_CONFIG_PATH
 from .languages import STATION, Drawable, Namer, english_name, station_locale
-from .names import drawable_keys, image_for, normalize, perches_for, resolve
+from .names import canonical, drawable_keys, image_for, normalize, perches_for, resolve
 from .render import fonts
-from .render.collage import KEY_LIMIT, NO_LIMIT, gather_entries, render_collage, selected_species
+from .render.collage import KEY_LIMIT, NO_LIMIT, render_collage, selected_species
 from .render.page import NEW, Edges, day_ordinal, perch_of
 from .render.plate import effective_margin, render_plate
 from .render.setup import setup_page
@@ -76,13 +77,41 @@ class Context:
     # size (a kiosk locked to the panel): how small a second language may get.
     glass: int | None = None
 
-    def perches(self):
-        return perches_for(self.images_dir, self.style, self.perch_regions)
+    photo_dir: Path = DEFAULT_CONFIG_PATH.parent / "photos"
 
-    def drawable(self):
-        """Species keys this style can draw. One listing, not a search per name:
-        the plate modes ask it of the whole life list on every poll."""
-        return drawable_keys(self.images_dir, self.style)
+    wait_for_photos: bool = False
+    pending_photos: set[str] = field(default_factory=set, compare=False)
+
+    def photo(self, name: str) -> photos.Photo | None:
+        try:
+            return photos.find_or_none(
+                self.photo_dir,
+                canonical(name),
+                background=not self.wait_for_photos,
+                max_pending=self.species_limit if mode_of(self.mode).windowed else 1,
+            )
+        except photos.Pending:
+            self.pending_photos.add(name)
+            return None
+
+    @property
+    def perch_style(self) -> str:
+        return resolve("", self.images_dir) if self.style == photos.STYLE else self.style
+
+    def perches(self):
+        return perches_for(self.images_dir, self.perch_style, self.perch_regions)
+
+    def image(self, name: str) -> Path | None:
+        if self.style == photos.STYLE:
+            choice = self.photo(name)
+            return photos.image_path(self.photo_dir, choice) if choice else None
+        return image_for(name, self.images_dir, self.style, self.day)
+
+    def drawable(self) -> Callable[[str], bool]:
+        if self.style == photos.STYLE:
+            return lambda name: self.photo(name) is not None
+        keys = drawable_keys(self.images_dir, self.style)
+        return lambda name: normalize(name) in keys
 
 
 def context(
@@ -94,6 +123,7 @@ def context(
     textured: bool = True,
     panel: bool = False,
     glass: int | None = None,
+    data_dir: Path = DEFAULT_CONFIG_PATH.parent,
 ) -> Context:
     """`panel`: the page is the panel's or follows it, and takes its edges.
     `glass`: the short side of the screen it is for, if not `resolution`'s."""
@@ -103,6 +133,7 @@ def context(
         source=source,
         images_dir=images_dir,
         style=resolve(settings.style, images_dir),
+        photo_dir=data_dir / "photos",
         day=day_ordinal(),
         namer=namer,
         resolution=resolution,
@@ -183,7 +214,7 @@ def _labeller(ctx: Context) -> Callable[[str], str]:
 
 def _plate(ctx: Context, name: str | None, note: str = "", art: Path | None = None) -> Image.Image:
     if name and art is None:
-        art = image_for(name, ctx.images_dir, ctx.style, ctx.day)
+        art = ctx.image(name)
     return render_plate(
         art,
         _labeller(ctx)(name) if name else "",
@@ -207,9 +238,10 @@ def _spotlit(ctx: Context) -> str | None:
     return holder[0] if holder else None
 
 
-def _selected(ctx: Context, keys: set[str] | None = None) -> list[str]:
-    """The species on the collage, in name order. This runs on every poll, so a
-    caller that already listed the style hands `keys` over."""
+def _selected(
+    ctx: Context, spotlit: str | None, drawable: Callable[[str], bool] | None = None
+) -> list[str]:
+    """The species on the collage, in name order."""
     return selected_species(
         ctx.source,
         ctx.images_dir,
@@ -217,32 +249,23 @@ def _selected(ctx: Context, keys: set[str] | None = None) -> list[str]:
         ctx.lookback_hours,
         ctx.species_limit,
         ctx.ranking,
-        keys,
-        _spotlit(ctx),
+        spotlight=spotlit,
+        drawable=drawable or ctx.drawable(),
     )
 
 
 def _collage_key(ctx: Context) -> tuple:
     # The page's species, not the window's: under a limit two birds can trade
     # places across it while the set of species heard sits still.
-    species = tuple(_selected(ctx))
     spotlit = _spotlit(ctx)
+    species = tuple(_selected(ctx, spotlit))
     return (species, spotlit if spotlit in species else None)
 
 
 def _collage(ctx: Context) -> Image.Image:
     spotlit = _spotlit(ctx)
     return render_collage(
-        gather_entries(
-            ctx.source,
-            ctx.images_dir,
-            ctx.style,
-            ctx.day,
-            ctx.lookback_hours,
-            ctx.species_limit,
-            ctx.ranking,
-            spotlit,
-        ),
+        [(name, ctx.image(name)) for name in _selected(ctx, spotlit)],
         ctx.resolution,
         ctx.show_names,
         ctx.textured,
@@ -263,12 +286,12 @@ def holding(ctx: Context) -> tuple[str, datetime, int] | None:
     """The species holding the page, when it took it - the oldest detection of
     its unbroken run - and how many detections that run is. A species with no
     artwork cannot hold the page, so it does not break someone else's run either."""
-    keys = ctx.drawable()
+    drawable = ctx.drawable()
     name: str | None = None
     since: datetime | None = None
     calls = 0
     for detection in ctx.source.recent(_RECENT_SCAN):  # newest first
-        if normalize(detection.scientific_name) not in keys:
+        if not drawable(detection.scientific_name):
             continue
         if name is None:
             name = detection.scientific_name
@@ -302,10 +325,8 @@ def _latest_page(ctx: Context) -> Image.Image:
 def _arrival(ctx: Context) -> Species | None:
     """The most recent first-ever species, which may be weeks old - that it has
     been a while is itself worth reading."""
-    keys = ctx.drawable()
-    return next(
-        (s for s in reversed(ctx.source.life_list()) if normalize(s.scientific_name) in keys), None
-    )
+    drawable = ctx.drawable()
+    return next((s for s in reversed(ctx.source.life_list()) if drawable(s.scientific_name)), None)
 
 
 def arrival_place(ctx: Context) -> int | None:
@@ -336,19 +357,22 @@ def _one(species) -> list[str]:
     return [species.scientific_name] if species else []
 
 
-def artless(ctx: Context, keys: set[str] | None = None) -> list[str]:
+def artless(ctx: Context, drawable: Callable[[str], bool] | None = None) -> list[str]:
     """Species the window counted that this style cannot draw, in name order.
     The admin marks these as counted but not drawn; the loop logs them."""
-    keys = ctx.drawable() if keys is None else keys
+    drawable = drawable or ctx.drawable()
     counted = ctx.source.species_since(ctx.lookback_hours)
-    return sorted(name for name, _ in counted if normalize(name) not in keys)
+    return sorted(name for name, _ in counted if not drawable(name))
 
 
 def _collage_subjects(ctx: Context) -> list[str]:
     """What is on the page, plus the window's artless species. Ones the limit
     left out are not listed: that is a shorter page, not a missing plate."""
-    keys = ctx.drawable()
-    return sorted(_selected(ctx, keys) + artless(ctx, keys))
+    drawable = ctx.drawable()
+    drawn = _selected(ctx, _spotlit(ctx), drawable)
+    if ctx.style == photos.STYLE:
+        return drawn  # Checking unshown species would start online lookups just for the listing.
+    return sorted(drawn + artless(ctx, drawable))
 
 
 # Insertion order is the order button A walks.
@@ -374,10 +398,20 @@ def state_key(ctx: Context) -> tuple:
     """Everything the page is a function of: the render cache key, and what the
     kiosk polls to know the picture changed."""
     mode = mode_of(ctx.mode)
+    ctx.pending_photos.clear()
     page = mode.key(ctx)
+    drawn = page[0] if mode.windowed else page[:1]
+    if not drawn and ctx.pending_photos:
+        raise photos.Pending("Waiting for photographs for this page")
+    images = (
+        tuple((name, p.src) for name in drawn if (p := ctx.photo(name)))
+        if ctx.style == photos.STYLE
+        else ()
+    )
     return (
         ctx.mode,
         ctx.style,
+        images,
         # The region only picks the perch, and an empty page is the only one drawing it.
         None if any(page) else ctx.perch_regions,
         ctx.resolution,
@@ -392,19 +426,9 @@ def state_key(ctx: Context) -> tuple:
         ctx.namer.key,
         # Each bird's plate is picked again overnight, so the page redraws then.
         ctx.day,
-        _marked(ctx),
+        tuple(sorted(_newcomers(ctx).intersection(drawn))),
         page,
     )
-
-
-def _marked(ctx: Context) -> tuple[str, ...]:
-    """The page's newcomers: a mark dropping off after a day repaints it. The
-    collage's subjects include its artless species, which are never drawn."""
-    new = _newcomers(ctx)
-    if not new:
-        return ()
-    keys = ctx.drawable()
-    return tuple(sorted(n for n in subjects(ctx) if n in new and normalize(n) in keys))
 
 
 def token(key: tuple) -> str:
@@ -414,6 +438,9 @@ def token(key: tuple) -> str:
 
 
 def render(ctx: Context) -> Image.Image:
+    if ctx.style == photos.STYLE:
+        with photos.rendering(ctx.photo_dir):
+            return mode_of(ctx.mode).render(ctx)
     return mode_of(ctx.mode).render(ctx)
 
 

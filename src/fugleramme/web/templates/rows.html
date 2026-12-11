@@ -15,10 +15,8 @@
 {% set name %}<a data-species="{{ scientific }}" target="_blank" rel="noopener">{{ label }}</a>{% endset %}
 {% if plate is none %}
 <li class="noart">{{ name }} <small>no art</small></li>
-{% elif url %}
-<li>{{ name }} <small><a href="{{ url }}" target="_blank" rel="noopener">{{ plate }}</a></small></li>
 {% else %}
-<li>{{ name }} <small>{{ plate }}</small></li>
+<li>{{ name }} <small>{{ credit(plate, url) }}</small></li>
 {% endif %}
 {% else %}
 {% if perch %}
@@ -31,7 +29,10 @@
 
 {# The artist a plate is credited to, linked to the plate where the manifest has a link. #}
 {% macro credit(artist, url) -%}
-{% if url %}<a href="{{ url }}" target="_blank" rel="noopener">{{ artist }}</a>{% else %}{{ artist }}{% endif %}
+{% if artist is not string -%}
+<a href="{{ url }}" target="_blank" rel="noopener">{{ artist.author }}</a> ·
+{% if artist.licence_url %}<a href="{{ artist.licence_url }}" target="_blank" rel="noopener">{{ artist.licence_name }}</a>{% else %}{{ artist.licence_name }}{% endif %}
+{%- elif url %}<a href="{{ url }}" target="_blank" rel="noopener">{{ artist }}</a>{% else %}{{ artist }}{% endif %}
 {%- endmacro %}
 
 {# The kiosk's info panel (/info). The collage gets a row per bird, most heard

@@ -102,6 +102,22 @@ def fit(img: Image.Image, box: tuple[int, int]) -> Image.Image:
     )
 
 
+def paste_art(
+    canvas: Image.Image, art: Image.Image, at: tuple[int, int], path: Path, textured: bool
+) -> None:
+    if path.suffix == ".photo":
+        mask = Image.new("L", art.size)
+        radius = max(1, round(min(canvas.size) * 8 / 1080))
+        ImageDraw.Draw(mask).rounded_rectangle(
+            (0, 0, art.width - 1, art.height - 1), radius, fill=255
+        )
+        canvas.paste(art, at, mask)
+        return
+    corner = (at[0] - PAD, at[1] - PAD)
+    proc = process_sprite(art, corner, textured=textured)
+    canvas.paste(proc, corner, proc)
+
+
 def _cap(font: ImageFont.FreeTypeFont) -> float:
     return -font.getbbox("H", anchor="ls")[1]
 

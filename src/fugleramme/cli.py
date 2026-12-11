@@ -14,7 +14,7 @@ import argparse
 from dataclasses import replace
 from pathlib import Path
 
-from . import modes
+from . import modes, photos
 from .config import (
     DEFAULT_CONFIG_PATH,
     DEFAULT_HOST,
@@ -80,16 +80,18 @@ def main(argv: list[str] | None = None) -> None:
             settings,
             name_of,
             replace(settings, web_lock=True).web_size(panel.resolution if panel else None),
+            data_dir=data_dir,
             panel=panel is not None,
             glass=min(panel.resolution) if panel else None,
         )
         try:
-            page = modes.render(ctx)
-        except Unavailable as exc:
+            page = modes.render(replace(ctx, wait_for_photos=True))
+        except (Unavailable, photos.PhotoUnavailable) as exc:
             # A blank page is worse than no page: it looks like a working frame.
             raise SystemExit(f"No page written: {exc}") from exc
+        finally:
+            source.close()
         page.save(args.preview)
-        source.close()
         print(f"preview written to {args.preview}")
         return
 

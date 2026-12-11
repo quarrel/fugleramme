@@ -30,6 +30,34 @@ Every region under **Perches** in the Artwork card starts selected. Untick the o
 
 ## Settings
 
+### Artwork
+
+**Classic** uses the illustrations supplied with the frame. **Photo** looks up each
+species online and keeps the chosen photograph beside the frame settings for reuse.
+The frame tries BirdNET's main photo, then Wikimedia Commons photographs marked
+Featured Picture or Quality Image in the species' category, then Avicommons and
+the ordered iNaturalist species photos. An Avicommons image in BirdNET's main
+slot also comes after Commons. Only photos with an explicit CC0, CC BY,
+CC BY-SA, CC BY-NC or CC BY-NC-SA licence qualify. Some allow non-commercial
+use only. Open the kiosk's info panel for the photographer, licence and source.
+
+Photos keep their proportions and rounded corners. The kiosk can show birds it
+already has while it downloads new ones in the background. If a preferred source
+is unavailable, the frame can use another photo and check the preferred source
+again after an hour. Failed lookups retry with increasing delays. If there are
+no eligible photos, the frame checks again
+after a day. During an outage the kiosk can restore its last Photo page for the
+same detector, mode and screen size, even after a restart.
+
+The `photos/` directory beside `settings.json` keeps the selected images and
+credits across restarts. When the images and their records exceed 256 MiB,
+the frame removes least recently used entries after any active render finishes.
+Seasonal birds can stay indefinitely while there is room. The last kiosk page
+is saved separately from this budget. On models with less RAM, first-time downloads can briefly
+use more memory than displaying a cached photo. Downloads are processed one at a
+time, limited to 24 MiB and 16 megapixels, and saved at up to 1,920 pixels on
+their longest side.
+
 ### Lookback window (collage only)
 
 How far back the collage looks, from the last 15 minutes to all time. Default is
@@ -72,6 +100,7 @@ How the birds are arranged on the page. Default is **Spiral**.
 | --- | --- |
 | Spiral | Big birds in the middle, small ones around them |
 | Voids | Birds spread out to fill the whole sheet, corners included |
+| Grid | Whole pictures centred in evenly spaced rows and columns |
 
 **Spotlight mode** places the latest heard bird in the middle, with the rest
 packed around it. Default is **off**.

@@ -1207,3 +1207,56 @@ def test_no_page_script_or_manifest_names_a_path_from_the_root():
     files = [f for f in STATIC_DIR.parent.rglob("*") if f.suffix in shipped]
     assert files
     assert [f.name for f in files if absolute.search(f.read_text())] == []
+
+
+def test_photo_kiosk_restores_the_station_page_after_restart(tmp_path, source, monkeypatch):
+    from fugleramme import photos
+
+    detector = source(count=40, seed=0)
+    store = SettingsStore(tmp_path / SETTINGS, Settings(style=photos.STYLE))
+    first = _serve(tmp_path / "first", detector, store)
+    url = next(first)
+    try:
+        monkeypatch.setattr(server.modes, "png_bytes", lambda ctx: b"previous kiosk image")
+        assert _fetch(url + "/collage.png")[2] == b"previous kiosk image"
+    finally:
+        first.close()
+
+    def offline(ctx):
+        raise photos.Pending("offline")
+
+    monkeypatch.setattr(server.modes, "png_bytes", offline)
+    second = _serve(tmp_path / "second", detector, store)
+    try:
+        base = next(second)
+        status, _, data = _fetch(base + "/collage.png")
+        assert status == 200 and data == b"previous kiosk image"
+        store.update(mode="latest")
+        assert _fetch(base + "/collage.png")[0] == 503
+        store.update(mode="collage")
+    finally:
+        second.close()
+    other = _serve(tmp_path / "other", source(down=True), store)
+    try:
+        assert _fetch(next(other) + "/collage.png")[0] == 503
+    finally:
+        other.close()
+
+
+@pytest.mark.parametrize("mode", ["collage", "latest", "arrival"])
+def test_photo_credits_link_the_photograph_and_licence(tmp_path, source, monkeypatch, mode):
+    from fugleramme import photos
+
+    photo = photos.Photo(
+        "https://static.inaturalist.org/photos/42/large.jpg", "A & B", "cc-by", "catalogue"
+    )
+    monkeypatch.setattr(photos, "find_or_none", lambda *args, **kwargs: photo)
+    store = SettingsStore(tmp_path / SETTINGS, Settings(style=photos.STYLE, mode=mode))
+    for base in _serve(tmp_path, source(count=40, seed=0), store):
+        for html in (
+            _fetch(base + "/info")[2].decode(),
+            json.loads(_fetch(base + "/species")[2])["html"],
+        ):
+            assert 'href="https://www.inaturalist.org/photos/42"' in html
+            assert 'href="https://creativecommons.org/licenses/by/4.0/"' in html
+            assert "A &amp; B" in html

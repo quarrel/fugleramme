@@ -13,6 +13,7 @@
       {%- elif outage %}{{ outage }}
       {%- else %}none yet{% endif -%}
     </dd>
+    {% if show_missing %}
     <dt class="missing">Without art {{ hint("Birds your station has heard (all time) that have no artwork yet") }}</dt>
     <dd class="missing">
       {%- if outage %}{{ outage }}
@@ -21,6 +22,7 @@
       {%- set count = missing|length %}{{ count }} bird{{ "" if count == 1 else "s" }} <button type="button" class="copy" data-copy="{{ missing_text }}">Copy</button> · <a href="{{ issue_url }}" target="_blank" rel="noopener">Create GitHub issue</a>
       {%- endif -%}
     </dd>
+    {% endif %}
   </dl>
 </div>
   {% set birdnet = chosen == BIRDNET_GO %}

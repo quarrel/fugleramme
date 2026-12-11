@@ -30,6 +30,7 @@ import threading
 from collections.abc import Callable, Iterable, Sequence
 from dataclasses import dataclass, replace
 from functools import cache
+from itertools import islice
 from pathlib import Path
 from typing import NamedTuple
 
@@ -52,13 +53,13 @@ from .page import (
     flat_mode,
     label_px,
     mark_room,
+    paste_art,
     second_share,
     stamp,
     text_mask,
     text_room,
     trim,
 )
-from .paper import PAD, process_sprite
 from .sizes import SIZE_EXPONENT, bird_centre, mass_of, span_ratio
 
 log = logging.getLogger(__name__)
@@ -68,6 +69,7 @@ DEFAULT_RESOLUTION = (1280, 800)
 # packer works in whole pixels, so packing at the output size would put the
 # panel and the kiosk on different pages.
 _PACK_SHORT = 1200
+_PHOTO_PADDING = 14  # per edge in pack pixels: two neighbouring photos leave 25 px at 1080p
 DEFAULT_MARGIN = 0.04  # page edge to content, fraction of the short side (settings.margin)
 _DEFAULT_EDGES = Edges.even(DEFAULT_MARGIN)
 # How many species the admin lets on, and which ones (#53). NO_LIMIT is every
@@ -249,6 +251,7 @@ def _layout(
     order: list[int],
     weights: list[float],
     flips: list[bool],
+    padding: list[int],
     base: float,
     width: int,
     height: int,
@@ -285,7 +288,8 @@ def _layout(
             label = mask_of(label_text(names[pin.entry]), fonts.load(font_key, big), False)
             named = _with_label(pin.entry, pin.dim, art, label, round(big * 0.35))
         # Its name keeps its usual place; the gap holds the neighbours off both.
-        return _spaced(named or _Sprite(pin.entry, pin.dim, art), round(pin.dim * SPOTLIGHT_GAP))
+        gap = max(padding[pin.entry], round(pin.dim * SPOTLIGHT_GAP))
+        return _spaced(named or _Sprite(pin.entry, pin.dim, art), gap)
 
     # Footprints never overlap, so a set with more of them than paper cannot fit, and
     # the packer would only find that out by walking the whole page. Weighing a set
@@ -301,9 +305,12 @@ def _layout(
                 return held(px)
             dim = max(24, int(base * shrink * weights[i]))
             mask = _footprint(_scaled(alphas[i], dim, flips[i]))
-            if not font_key:
-                return _Sprite(i, dim, mask)
-            return _with_label(i, dim, mask, label_of(px, i), round(px * 0.35))
+            bird = (
+                _with_label(i, dim, mask, label_of(px, i), round(px * 0.35))
+                if font_key
+                else _Sprite(i, dim, mask)
+            )
+            return _spaced(bird, padding[i]) if padding[i] else bird
 
         # Made as the packer takes them: a pack that fails never asks for the rest.
         sprites: Iterable[_Sprite] = (sprite(i) for i in order)
@@ -403,6 +410,8 @@ def _placements(
         rest = [i for i in range(len(names)) if not spotlit or i != spotlit[0]]
         mass = dict(zip(rest, _size_weights([names[i] for i in rest]), strict=True)) if rest else {}
         weights = [mass.get(i, 0.0) * r for i, r in enumerate(ratios)]
+        if layout == "grid":
+            weights = [1.0] * len(names)
         order = sorted(rest, key=lambda i: -weights[i])
         base = (
             min(
@@ -418,7 +427,11 @@ def _placements(
             share = min(SPOTLIGHT_SHARE * ratios[index], _MAX_SHARE)
             pin = _Pin(index, round(share * min(box)), centre)
             order = [index, *order]
-        args = (names, alphas, order, weights, flips, base, *box)
+        padding = [
+            _PHOTO_PADDING if layout != "grid" and path.suffix == ".photo" else 0
+            for _, path in kept
+        ]
+        args = (names, alphas, order, weights, flips, padding, base, *box)
 
         placed, used_px = _layout(*args, font_key, name_px, label_text, layout, mask_of, pin)
         if placed is None and font_key:  # birds beat blank paper
@@ -558,7 +571,7 @@ def _draw_birds(
     width, height = pack
 
     names = [name for name, _ in kept]
-    flips = [_flip(name) for name in names]
+    flips = [_flip(name) and path.suffix != ".photo" for name, path in kept]
     labels = tuple(label_text(name) for name in names) if font_key else None
     key = (
         tuple((name, str(path)) for name, path in kept),
@@ -590,9 +603,7 @@ def _draw_birds(
     for p in placed:
         art = _scaled(trim(kept[p.index][1]), max(1, round(p.dim * scale)), flips[p.index])
         at = _at(p.at, scale, origin)
-        corner = (at[0] - PAD, at[1] - PAD)
-        proc = process_sprite(art, corner, textured=textured)
-        canvas.paste(proc, corner, proc)
+        paste_art(canvas, art, at, kept[p.index][1], textured)
     return placed, used_px
 
 
@@ -847,6 +858,7 @@ def selected_species(
     ranking: str = DEFAULT_RANKING,
     keys: set[str] | None = None,
     spotlight: str | None = None,
+    drawable: Callable[[str], bool] | None = None,
 ) -> list[str]:
     """The species that make the page, in name order.
 
@@ -859,12 +871,16 @@ def selected_species(
     What the style cannot draw is dropped before the limit, so a missing plate
     never takes one of the places. `keys` is that listing, already paid for.
     """
-    if keys is None:
-        keys = drawable_keys(images_dir, style)
+    if drawable is None:
+        listed = drawable_keys(images_dir, style) if keys is None else keys
+
+        def drawable(name: str) -> bool:
+            return normalize(name) in listed
+
     heard = by_species(source.species_since(hours))
-    counted = [(name, n) for name, n in heard.items() if normalize(name) in keys]
     if limit == NO_LIMIT:
-        return sorted(name for name, _n in counted)  # nothing to rank: they all fit
+        return sorted(name for name in heard if drawable(name))
+    counted = list(heard.items())
     if ranking == RANK_RAREST_EVER:
         # A resident heard twice today is not a rarity; a first-timer is.
         ever = by_species(source.species_since(0))  # 0 hours: the whole record
@@ -873,10 +889,9 @@ def selected_species(
         place = {name: i for i, name in enumerate(source.last_heard(hours))}
         counted = [(name, place.get(name, len(place))) for name, _n in counted]
     lead = canonical(spotlight) if spotlight else None
-    first = [name for name, _n in counted if name == lead]
-    rest = [pair for pair in counted if pair[0] != lead]
-    ranked = sorted(rest, key=_rank(ranking))[: limit - len(first)]
-    return sorted(first + [name for name, _n in ranked])
+    by_rank = _rank(ranking)
+    ordered = sorted(counted, key=lambda pair: (pair[0] != lead, by_rank(pair)))
+    return sorted(islice((name for name, _ in ordered if drawable(name)), limit))
 
 
 def gather_entries(

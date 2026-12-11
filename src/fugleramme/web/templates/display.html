@@ -60,7 +60,7 @@
 </div>
 
 <div class="card">
-  <h2>Artwork</h2>
+  <h2>Artwork {{ hint("Photo downloads and caches bird photographs. Some licences allow non-commercial use only. Photographer and licence details are in the kiosk info panel.") }}</h2>
   {{ radios("style", styles, style) }}
   {% if perch_regions %}
   {# Nothing saved is every region, so every box starts ticked. settings.js counts the plants. #}

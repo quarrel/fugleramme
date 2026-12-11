@@ -38,6 +38,7 @@ from collections import Counter
 from collections.abc import Collection
 from pathlib import Path
 
+from . import photos
 from .config import REPO_ROOT
 
 BIRDS = "birds"
@@ -176,10 +177,17 @@ def available_styles(images_dir: Path) -> list[str]:
         return []
 
 
+def display_styles(images_dir: Path) -> list[str]:
+    """The styles offered on the frame and in Display, with online photos last."""
+    return [*available_styles(images_dir), photos.STYLE]
+
+
 def resolve(requested: str, images_dir: Path) -> str:
     """The style folder to draw from: the requested one if it still exists, else
     the first available (a mis-click or a renamed folder must never blank the
     frame), or "" when there is no artwork at all."""
+    if requested == photos.STYLE:
+        return requested
     available = available_styles(images_dir)
     if requested in available:
         return requested

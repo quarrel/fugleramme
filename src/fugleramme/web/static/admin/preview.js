@@ -61,7 +61,7 @@ function loadPreview() {
     caption.textContent = "Preview unavailable";
   };
   // The token busts the browser's in-page image cache, which ignores no-cache.
-  next.src = "preview.png?" + query + (page ? "&page=" + page : "");
+  next.src = "preview.png?" + query + "&attempt=" + id + (page ? "&page=" + page : "");
   loadSpecies(query, id);
 }
 
@@ -74,6 +74,14 @@ async function loadSpecies(query, id) {
     document.getElementById("count").textContent = body.count;
     document.getElementById("species").innerHTML = body.html;
     linkSpecies();
+    if (body.pending) {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        if (id !== seq || query !== serialize(form)) return;
+        shown = null;
+        loadPreview();
+      }, 5000);
+    }
   } catch (e) {}  // the preview alone is worth showing
 }
 

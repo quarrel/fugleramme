@@ -19,7 +19,7 @@ from functools import partial
 from pathlib import Path
 
 from .modes import MODES
-from .names import available_styles
+from .names import display_styles
 from .settings import Settings, SettingsStore
 
 log = logging.getLogger(__name__)
@@ -56,8 +56,7 @@ def changes_for(label: str, settings: Settings, images_dir: Path) -> dict | None
         # settings.rotation is counter-clockwise; a press turns the picture clockwise.
         return {"rotation": (settings.rotation - 90) % 360}
     if label == "D":
-        available = available_styles(images_dir)
-        return {"style": _next(settings.style, available)} if available else None
+        return {"style": _next(settings.style, display_styles(images_dir))}
     return None
 
 

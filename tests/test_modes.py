@@ -193,7 +193,7 @@ def test_a_limit_keeps_the_most_heard_and_the_ranking_takes_the_other_end(tmp_pa
     detections = source(rows=[_row(3, TIT, 1), _row(2, BLACKBIRD, 1), _row(1, BLACKBIRD, 2)])
     for ranking, expected in (("heard", BLACKBIRD), ("rarest", TIT)):
         ctx = _ctx(detections, images, tmp_path, "collage", species_limit=1, ranking=ranking)
-        assert modes._selected(ctx) == [expected]
+        assert modes.subjects(ctx) == [expected]
 
 
 def test_a_bird_crossing_the_limit_repaints_although_the_window_never_moved(
@@ -210,13 +210,13 @@ def test_a_bird_crossing_the_limit_repaints_although_the_window_never_moved(
 
     window = {name for name, _ in detections.species_since()}
     before = modes.state_key(ctx())
-    assert modes._selected(ctx()) == [BLACKBIRD]
+    assert modes.subjects(ctx()) == [BLACKBIRD]
 
     for id_ in range(4, 9):
         _heard(detections, rows, _row(id_, TIT, 0))
 
     assert {name for name, _ in detections.species_since()} == window  # same birds heard
-    assert modes._selected(ctx()) == [TIT]  # different bird on the page
+    assert modes.subjects(ctx()) == [TIT]  # different bird on the page
     assert modes.state_key(ctx()) != before  # so the panel is told about it
 
 
@@ -353,7 +353,7 @@ def test_the_spotlight_puts_the_latest_bird_on_a_limited_page(tmp_path, images, 
     detections = source(rows=[_row(3, TIT, 0), _row(2, BLACKBIRD, 1), _row(1, BLACKBIRD, 2)])
     for on, expected in ((False, BLACKBIRD), (True, TIT)):
         ctx = _ctx(detections, images, tmp_path, "collage", species_limit=1, spotlight=on)
-        assert modes._selected(ctx) == [expected]
+        assert modes.subjects(ctx) == [expected]
 
 
 def test_the_spotlight_moves_only_when_a_different_species_calls(tmp_path, images, detector):
@@ -421,3 +421,49 @@ def test_a_name_no_face_here_can_draw_reads_as_the_scientific_one(
 
     monkeypatch.setattr(features, "check", lambda name: name == "raqm" or check(name))
     assert modes._labeller(ctx)(TIT) == arabic
+
+
+def test_limited_photo_page_only_downloads_what_it_can_show(tmp_path, images, source, monkeypatch):
+    from threading import Event
+
+    from fugleramme import photo_sources, photos
+
+    release = Event()
+    fetched = []
+
+    def candidates(name):
+        fetched.append(name)
+        assert release.wait(5)
+        return iter(())
+
+    monkeypatch.setattr(photo_sources, "candidates", candidates)
+    rows = [_row(1, TIT, 1), _row(2, TIT, 2), _row(3, BLACKBIRD, 3), _row(4, ROBIN, 4)]
+    settings = Settings(style=photos.STYLE, species_limit=1, spotlight=False)
+    ctx = modes.context(
+        source(rows=rows),
+        images,
+        settings,
+        namer("sci", "", tmp_path),
+        (400, 300),
+        data_dir=tmp_path,
+    )
+    try:
+        assert modes.subjects(ctx) == []
+        assert ctx.pending_photos
+        with pytest.raises(photos.Pending):
+            modes.state_key(ctx)
+    finally:
+        release.set()
+        photos._jobs.join()
+    assert fetched == [TIT]
+
+    seen = []
+    photo = photos.Photo("https://example.org/bird.jpg", "Birdwatcher", "cc0", "source")
+
+    def cached(directory, name, **kwargs):
+        seen.append(name)
+        return photo
+
+    monkeypatch.setattr(photos, "find_or_none", cached)
+    assert modes.subjects(ctx) == [TIT]
+    assert seen == [TIT]

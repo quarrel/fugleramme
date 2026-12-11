@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import pytest
 
+from fugleramme import photos
 from fugleramme.buttons import HOLD, Presses, changes_for, pins_for, press
 from fugleramme.modes import MODES
 from fugleramme.settings import Settings, SettingsStore
@@ -55,18 +56,18 @@ def test_c_turns_the_picture_clockwise(images_dir):
 def test_d_walks_the_styles_and_wraps(images_dir):
     settings = Settings()  # unset, so the first press starts the cycle
     seen = []
-    for _ in range(4):
+    for _ in range(5):
         settings = Settings(style=changes_for("D", settings, images_dir)["style"])
         seen.append(settings.style)
-    assert seen == ["classic", "custom", "modern", "classic"]
+    assert seen == ["classic", "custom", "modern", photos.STYLE, "classic"]
 
 
 def test_d_restarts_the_cycle_from_a_stale_style(images_dir):
     assert changes_for("D", Settings(style="gould"), images_dir) == {"style": "classic"}
 
 
-def test_d_does_nothing_with_no_artwork(tmp_path):
-    assert changes_for("D", Settings(), tmp_path) is None
+def test_d_offers_photo_with_no_installed_artwork(tmp_path):
+    assert changes_for("D", Settings(), tmp_path) == {"style": photos.STYLE}
 
 
 def test_a_press_persists(tmp_path, images_dir):

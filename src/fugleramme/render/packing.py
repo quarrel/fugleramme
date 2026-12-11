@@ -271,6 +271,50 @@ def _voids(board: Board, mask: np.ndarray, cling: float = 0.8, pull: float = 0.0
     return -empty - cling * touch + pull * board.centres(mask)
 
 
+def grid(
+    sprites: Iterable[Sprite], width: int, height: int, anchor: tuple[int, int] | None = None
+) -> Placed | None:
+    """Centre each complete bird and label in a cell. Reserve the pinned print first."""
+    rest = list(sprites)
+    placed: Placed = []
+    reserved = None
+    if anchor and rest:
+        first = rest.pop(0)
+        pos = _pinned(first, anchor, width, height)
+        if pos is None:
+            return None
+        x, y = pos
+        h, w = first.mask.shape
+        reserved = (x, y, x + w, y + h)
+        placed.append((first, x, y))
+    if not rest:
+        return placed
+    cell_w = max(s.mask.shape[1] for s in rest) + K
+    cell_h = max(s.mask.shape[0] for s in rest) + K
+    cols = min(len(rest), width // cell_w)
+    if not cols:
+        return None
+    rows = height // cell_h if reserved else math.ceil(len(rest) / cols)
+    if rows * cell_h > height or rows == 0:
+        return None
+    index = 0
+    for row in range(rows):
+        for col in range(cols):
+            sprite = rest[index]
+            h, w = sprite.mask.shape
+            x = ((2 * col + 1) * width // cols - w) // 2
+            y = ((2 * row + 1) * height // rows - h) // 2
+            if reserved:
+                left, top, right, bottom = reserved
+                if x < right and x + w > left and y < bottom and y + h > top:
+                    continue
+            placed.append((sprite, x, y))
+            index += 1
+            if index == len(rest):
+                return placed
+    return None
+
+
 class Layout(NamedTuple):
     label: str  # what the admin radio reads
     blurb: str  # its line in the admin hint
@@ -283,6 +327,7 @@ class Layout(NamedTuple):
 LAYOUTS = {
     "spiral": Layout("Spiral", "grows out from the middle", spiral, 0),
     "voids": Layout("Voids", "fills the emptiest spot first", partial(scored, cost=_voids), 3),
+    "grid": Layout("Grid", "lines up whole pictures in rows and columns", grid, 3),
 }
 
 DEFAULT_LAYOUT = "spiral"

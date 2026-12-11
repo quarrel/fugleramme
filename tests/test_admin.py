@@ -179,9 +179,9 @@ def _detector_tab(without: list[tuple[str, int]]) -> str:
 
 def test_a_plate_with_a_citation_links_to_it(tmp_path):
     name_of = namer("sci", "", tmp_path)
-    linked = admin.species_html([("Pica pica", "gould", "https://example.org/a")], name_of, None)
+    linked = admin.species_html([("Pica pica", "Gould", "https://example.org/a")], name_of, None)
     assert '<a href="https://example.org/a" target="_blank" rel="noopener">Gould</a>' in linked
-    assert "href" not in admin.species_html([("Pica pica", "gould", "")], name_of, None)
+    assert "href" not in admin.species_html([("Pica pica", "Gould", "")], name_of, None)
 
 
 def test_every_species_name_carries_its_scientific_name_for_the_birdnet_link(tmp_path):
