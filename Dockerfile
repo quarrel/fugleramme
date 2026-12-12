@@ -68,6 +68,7 @@ COPY assets/artwork/classic/birds/[r]* ./assets/artwork/classic/birds/
 COPY assets/artwork/classic/birds/[s]* ./assets/artwork/classic/birds/
 COPY assets/artwork/classic/birds/[t]* ./assets/artwork/classic/birds/
 COPY assets/artwork/classic/birds/[u-z]* ./assets/artwork/classic/birds/
+COPY assets/artwork/photo ./assets/artwork/photo
 
 # Last, so an app-only release re-pulls a few hundred kilobytes.
 COPY src ./src

@@ -49,6 +49,7 @@ from ..names import (
     origin_of,
     perch_regions,
     perches_for,
+    record_of,
     source_of,
 )
 from ..render.collage import KEY_LIMIT, NO_LIMIT, RANKINGS, by_species
@@ -259,7 +260,10 @@ def subjects(ctx: modes.Context) -> list[tuple[str, str | None, str]]:
             rows.append((name, None, ""))
             continue
         # Unlisted (a hand-filled style keeps no manifest): name the style itself.
-        rows.append((name, source_of(pick) or ctx.style, origin_of(pick)))
+        source = source_of(pick) or ctx.style
+        licence = record_of(pick).get("licence")
+        credit = f"{source} · {licence}" if licence else source
+        rows.append((name, credit, origin_of(pick)))
     return rows
 
 
@@ -273,7 +277,7 @@ def perch_credit(ctx: modes.Context) -> tuple[str, str] | None:
 
 
 # What a shipped style is offered under, as the head of its ATTRIBUTION.md says.
-TERMS = {"classic": "CC BY-SA 4.0"}
+TERMS = {"classic": "CC BY-SA 4.0", "photo": "individual licences"}
 
 
 def _window(hours: float) -> str:
@@ -319,7 +323,9 @@ def info(ctx: modes.Context, settings: Settings) -> str:
     if ctx.style in TERMS:
         terms = (
             f"{_display_name(ctx.style)} artwork, {TERMS[ctx.style]}",
-            f"{REPO_HTTPS_URL.removesuffix('.git')}/blob/main/assets/artwork/{ctx.style}/ATTRIBUTION.md",
+            ""
+            if ctx.style == "photo"
+            else f"{REPO_HTTPS_URL.removesuffix('.git')}/blob/main/assets/artwork/{ctx.style}/ATTRIBUTION.md",
         )
     if not modes.mode_of(ctx.mode).windowed:
         what, number = ABOUT[ctx.mode]
@@ -376,6 +382,9 @@ def issue_url(rows: list[tuple[str, int]]) -> str:
 
 
 def _display_name(name: str) -> str:
+    # A full photographer credit must keep the spelling and case supplied.
+    if " · " in name:
+        return name
     return _NAMES.get(name, name.replace("-", " ").title())
 
 

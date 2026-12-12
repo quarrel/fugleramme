@@ -23,8 +23,19 @@ sit on the same bird for weeks, but will update whenever a new species is observ
 **Latest bird** only changes when a different species is heard. The same bird
 calling again all afternoon leaves the page alone. (Like "Newest arrival" but with repeats.)
 
+## Artwork
+
+Choose **Classic** for illustrations or **Photo** for cut-out photographs.
+The frame keeps both collections locally. Photo covers fewer species, mostly
+Australian birds. If a bird has several photographs, the frame picks one for
+the day. Open the info panel for the photographer and licence.
+
+The frame skips birds missing from the selected collection. If your usual
+birds disappear when you select Photo, switch back to Classic.
+
 Heard nothing at all in the lookback window? The page draws a bare perch.
-Every region under **Perches** in the Artwork card starts selected. Untick the ones you don't want, to only get plants native to where you live.
+Photo has one bare banksia branch. In Classic, every region under **Perches**
+starts selected. Untick the ones you don't want, to only get plants native to where you live.
 
 ![An empty page showing a bare perch](assets/frame-empty.jpg)
 
@@ -75,6 +86,9 @@ How the birds are arranged on the page. Default is **Spiral**.
 
 **Spotlight mode** places the latest heard bird in the middle, with the rest
 packed around it. Default is **off**.
+
+With **Photo**, birds near the left and right edges can turn to face into
+the collage when there's room. The spotlight bird keeps its usual direction.
 
 ![A large Common Kingfisher in the middle of the collage](assets/spotlight.jpg)
 

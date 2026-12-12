@@ -14,6 +14,7 @@ from typing import NamedTuple
 
 from PIL import Image, ImageDraw, ImageFont
 
+from ..names import record_of
 from . import fonts
 from .paper import PAD, PANEL_PAPER, paper_texture, process_sprite
 
@@ -282,6 +283,22 @@ def day_ordinal() -> int:
 def perch_of(perches: Sequence[Path], day: int) -> Path | None:
     """The perch an empty page draws on `day`, or None when the style has none."""
     return perches[day % len(perches)] if perches else None
+
+
+def is_photo(path: Path) -> bool:
+    return record_of(path).get("medium") == "photo"
+
+
+def paste_art(
+    canvas: Image.Image, art: Image.Image, at: tuple[int, int], path: Path, textured: bool
+) -> None:
+    # A photograph has no paper halo. Levelling one would erase white plumage.
+    if is_photo(path):
+        canvas.paste(art, at, art)
+        return
+    corner = (at[0] - PAD, at[1] - PAD)
+    proc = process_sprite(art, corner, textured=textured)
+    canvas.paste(proc, corner, proc)
 
 
 def draw_perch(

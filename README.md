@@ -9,7 +9,7 @@ Bird frame for Raspberry Pi or your homelab - real-time bird detection by audio,
 <p align="center">
   <a href="https://fugleramme.arnegiacomo.dev"><img src="https://img.shields.io/website?url=https%3A%2F%2Ffugleramme.arnegiacomo.dev&style=flat-square&label=live%20demo&up_message=online&down_message=offline&up_color=brightgreen" alt="Live demo"></a>
   <a href="https://github.com/arnegiacomo/fugleramme/releases"><img src="https://img.shields.io/github/v/release/arnegiacomo/fugleramme?style=flat-square&color=blue" alt="Latest release"></a>
-  <a href="#license"><img src="https://img.shields.io/badge/license-MIT%20%2B%20art%20CC--BY--SA-green?style=flat-square" alt="License: MIT, artwork CC BY-SA 4.0"></a>
+  <a href="#license"><img src="https://img.shields.io/badge/license-MIT%20%2B%20art%20varies-green?style=flat-square" alt="License: MIT, artwork licences vary"></a>
   <a href="https://github.com/sponsors/arnegiacomo"><img src="https://img.shields.io/badge/sponsor-%E2%9D%A4-ea4aaa?style=flat-square&logo=githubsponsors&logoColor=white" alt="Sponsor"></a>
   <br>
   <a href="https://github.com/arnegiacomo/fugleramme/stargazers"><img src="https://img.shields.io/github/stars/arnegiacomo/fugleramme?style=flat-square&color=yellow" alt="Stars"></a>
@@ -78,6 +78,10 @@ Each bird is sized by real body mass, the larger ones toward the centre, on a te
 Coverage is best across Europe, northern Asia and North America, good in Australia and East Asia, and growing elsewhere. Pick your
 location in [Species coverage](https://arnegiacomo.dev/fugleramme/species/) to see which of your local birds are
 covered, or [cut one yourself](docs/adding-artwork.md).
+
+Choose **Photo** under **Display → Artwork** for a smaller collection of cut-out
+photographs, mostly Australian birds. [Preview the photos without a detector](assets/artwork/photo/README.md)
+or [browse the collection and credits](assets/artwork/photo/ATTRIBUTION.md).
 
 Species names in 40+ languages, see [Languages](docs/languages.md).
 
@@ -203,7 +207,8 @@ Fugleramme shares no code or art with them.
 - Bird images: each style folder carries its own terms and sources, and its
   manifest links the plate every file was cut from. `classic` is
   CC BY-SA 4.0 - see
-  [`assets/artwork/classic/ATTRIBUTION.md`](assets/artwork/classic/ATTRIBUTION.md).
+  [`assets/artwork/classic/ATTRIBUTION.md`](assets/artwork/classic/ATTRIBUTION.md). Each photograph has
+  [its own terms and credit](assets/artwork/photo/ATTRIBUTION.md).
 - Label fonts (`assets/fonts/`): SIL OFL 1.1 - see
   [`assets/fonts/ATTRIBUTION.md`](assets/fonts/ATTRIBUTION.md).
 - Bird sizes (`assets/bird_sizes.csv`): body mass from AVONET (Tobias et al.

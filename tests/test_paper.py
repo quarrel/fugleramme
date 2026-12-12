@@ -3,14 +3,27 @@ texture where it lands, and halo levelling stays near the cut and within its cap
 
 from __future__ import annotations
 
+import json
 import re
 
 import numpy as np
 from PIL import Image, ImageFilter
 
-from fugleramme.render import paper
+from fugleramme.render import page, paper
 from fugleramme.render.paper import PAD, TARGET_PAPER, TILE, paper_texture, process_sprite
 from fugleramme.web import STATIC_DIR
+
+
+def test_photos_keep_white_feathers_and_transparent_edges(tmp_path):
+    path = tmp_path / "bird.webp"
+    (tmp_path / "manifest.json").write_text(json.dumps({path.name: {"medium": "photo"}}))
+    art = Image.new("RGBA", (32, 32), "white")
+    art.putpixel((0, 0), (255, 255, 255, 0))
+    canvas = Image.new("RGB", (64, 64), "black")
+    page.paste_art(canvas, art, (8, 8), path, textured=True)
+    assert canvas.getpixel((8, 8)) == (0, 0, 0)
+    assert canvas.getpixel((9, 8)) == (255, 255, 255)
+    assert canvas.getpixel((39, 39)) == (255, 255, 255)
 
 
 def test_the_kiosk_scales_the_same_tile():

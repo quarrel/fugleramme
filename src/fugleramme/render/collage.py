@@ -17,8 +17,8 @@ key, each bird gets a number there instead and the names are listed beside,
 below or above the birds.
 
 Nothing here rolls dice per render: a species' artwork is a function of the
-day (`names.image_for`) and the mirror is a hash of the name, so a bird is
-unaffected by which other birds are on the page, or by a restart.
+day (`names.image_for`). A stable hash picks the initial mirror. Tagged birds at
+the edges can turn inwards if their reflected footprint fits.
 """
 
 from __future__ import annotations
@@ -36,7 +36,7 @@ from typing import NamedTuple
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-from ..names import canonical, drawable_keys, image_for, normalize
+from ..names import canonical, drawable_keys, image_for, normalize, record_of
 from ..source import Source
 from . import fonts, packing
 from .page import (
@@ -50,15 +50,16 @@ from .page import (
     draw_perch,
     figures_mask,
     flat_mode,
+    is_photo,
     label_px,
     mark_room,
+    paste_art,
     second_share,
     stamp,
     text_mask,
     text_room,
     trim,
 )
-from .paper import PAD, process_sprite
 from .sizes import SIZE_EXPONENT, bird_centre, mass_of, span_ratio
 
 log = logging.getLogger(__name__)
@@ -258,6 +259,7 @@ def _layout(
     layout: str,
     mask_of: _Mask = text_room,
     pin: _Pin | None = None,
+    photos: frozenset[int] = frozenset(),
 ):
     """Shrink the set until every bird, name included, fits, then bisect back
     toward the size that failed, for as many steps as the layout affords.
@@ -301,9 +303,12 @@ def _layout(
                 return held(px)
             dim = max(24, int(base * shrink * weights[i]))
             mask = _footprint(_scaled(alphas[i], dim, flips[i]))
-            if not font_key:
-                return _Sprite(i, dim, mask)
-            return _with_label(i, dim, mask, label_of(px, i), round(px * 0.35))
+            if font_key:
+                bird = _with_label(i, dim, mask, label_of(px, i), round(px * 0.35))
+            else:
+                bird = _Sprite(i, dim, mask)
+            # Tight photographic cuts lack the paper border that separates illustrations.
+            return _spaced(bird, 10) if i in photos else bird
 
         # Made as the packer takes them: a pack that fails never asks for the rest.
         sprites: Iterable[_Sprite] = (sprite(i) for i in order)
@@ -354,6 +359,57 @@ class _Placed:
     at: tuple[int, int]
     label_at: tuple[int, int] | None
     label_w: int
+    flip: bool = False
+
+
+def _face_edges(
+    placed: list[tuple[_Sprite, int, int]],
+    directions: list[str],
+    flips: list[bool],
+    alphas: list[Image.Image],
+    box: tuple[int, int],
+    held: int | None,
+) -> tuple[list[tuple[_Sprite, int, int]], list[bool]]:
+    """Turn outward-facing birds in the outer fifths of the flock where they fit."""
+    if not placed or not any(d in ("left", "right") for d in directions):
+        return placed, flips
+    left = min(x for _, x, _ in placed)
+    right = max(x + s.mask.shape[1] for s, x, _ in placed)
+    edge = (right - left) / 5
+    occupied = np.zeros((box[1], box[0]), dtype=bool)
+    for s, x, y in placed:
+        h, w = s.mask.shape
+        occupied[y : y + h, x : x + w] |= s.mask
+
+    result = placed.copy()
+    turns = flips.copy()
+    for index, (s, x, y) in enumerate(placed):
+        i = s.index
+        if i == held or directions[i] not in ("left", "right"):
+            continue
+        h, w = s.mask.shape
+        centre = x + w / 2
+        faces_left = (directions[i] == "left") != flips[i]
+        outward = centre < left + edge if faces_left else centre > right - edge
+        if not outward:
+            continue
+
+        # Reflect the whole footprint, including the space reserved for the name.
+        area = occupied[y : y + h, x : x + w]
+        mirrored = s.mask[:, ::-1]
+        if (area & ~s.mask & mirrored).any():
+            continue
+        area[s.mask] = False
+        area[mirrored] = True
+        turns[i] = not flips[i]
+        alpha = alphas[i]
+        aw = max(1, round(alpha.width * (s.dim / max(alpha.size))))
+        label = s.label_at
+        if label is not None:
+            label = (w - label[0] - s.label_w, label[1])
+        bird = replace(s, mask=mirrored, art_at=(w - s.art_at[0] - aw, s.art_at[1]), label_at=label)
+        result[index] = (bird, x, y)
+    return result, turns
 
 
 _layouts: dict[tuple, tuple[tuple[_Placed, ...], int]] = {}
@@ -364,7 +420,6 @@ _LAYOUTS_MAX = 8
 def _placements(
     key: tuple,
     kept: list[tuple[str, Path]],
-    flips: list[bool],
     width: int,
     height: int,
     font_key: str | None,
@@ -390,6 +445,8 @@ def _placements(
         # Mass sizes the bird; this sizes the plate it is drawn on.
         ratios = [span_ratio(path, a.size) for (_, path), a in zip(kept, alphas, strict=True)]
         names = [name for name, _ in kept]
+        directions = [record_of(path).get("direction", "") for _, path in kept]
+        flips = [_flip(n) and d != "forward" for n, d in zip(names, directions, strict=True)]
         spotlit = _spotlit(kept, alphas, spotlight)
 
         # Pack inside the margin but size off the whole page, so only a set that
@@ -418,13 +475,21 @@ def _placements(
             share = min(SPOTLIGHT_SHARE * ratios[index], _MAX_SHARE)
             pin = _Pin(index, round(share * min(box)), centre)
             order = [index, *order]
+        photos = frozenset(i for i, (_, path) in enumerate(kept) if is_photo(path))
         args = (names, alphas, order, weights, flips, base, *box)
 
-        placed, used_px = _layout(*args, font_key, name_px, label_text, layout, mask_of, pin)
+        placed, used_px = _layout(
+            *args, font_key, name_px, label_text, layout, mask_of, pin, photos
+        )
         if placed is None and font_key:  # birds beat blank paper
             log.warning("No layout fits %d species with names at %dx%d", len(names), *box)
-            placed, used_px = _layout(*args, None, name_px, label_text, layout, mask_of, pin)
+            placed, used_px = _layout(
+                *args, None, name_px, label_text, layout, mask_of, pin, photos
+            )
 
+        placed, flips = _face_edges(
+            placed or [], directions, flips, alphas, box, pin.entry if pin else None
+        )
         result = (
             tuple(
                 _Placed(
@@ -435,6 +500,7 @@ def _placements(
                     if s.label_at is None
                     else (x + x0 + s.label_at[0], y + y0 + s.label_at[1]),
                     s.label_w,
+                    flips[s.index],
                 )
                 for s, x, y in placed or ()
             ),
@@ -558,7 +624,6 @@ def _draw_birds(
     width, height = pack
 
     names = [name for name, _ in kept]
-    flips = [_flip(name) for name in names]
     labels = tuple(label_text(name) for name in names) if font_key else None
     key = (
         tuple((name, str(path)) for name, path in kept),
@@ -575,7 +640,6 @@ def _draw_birds(
     placed, used_px = _placements(
         key,
         kept,
-        flips,
         width,
         height,
         font_key,
@@ -588,11 +652,9 @@ def _draw_birds(
     )
 
     for p in placed:
-        art = _scaled(trim(kept[p.index][1]), max(1, round(p.dim * scale)), flips[p.index])
+        art = _scaled(trim(kept[p.index][1]), max(1, round(p.dim * scale)), p.flip)
         at = _at(p.at, scale, origin)
-        corner = (at[0] - PAD, at[1] - PAD)
-        proc = process_sprite(art, corner, textured=textured)
-        canvas.paste(proc, corner, proc)
+        paste_art(canvas, art, at, kept[p.index][1], textured)
     return placed, used_px
 
 

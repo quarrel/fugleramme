@@ -22,6 +22,32 @@ from fugleramme.render.packing import LAYOUTS
 from fugleramme.render.page import trim
 
 
+def test_only_the_outer_birds_turn_and_their_labels_follow():
+    mask = np.ones((10, 12), dtype=bool)
+    placed = [(_Sprite(i, 8, mask, (1, 0), (1, 8), 4), x, 0) for i, x in enumerate((0, 45, 88))]
+    result, flips = collage._face_edges(
+        placed, ["left"] * 3, [False, False, True], [Image.new("L", (8, 8))] * 3, (100, 10), None
+    )
+    assert flips == [True, False, False]
+    assert result[0][0].art_at == (3, 0)
+    assert result[0][0].label_at == (7, 8)
+    assert result[1] == placed[1]
+
+
+def test_a_turn_cannot_move_into_a_neighbour_or_turn_a_pinned_bird():
+    mask = np.array([[True, False, False], [True, True, True]])
+    placed = [
+        (_Sprite(0, 3, mask), 0, 0),
+        (_Sprite(1, 1, np.ones((1, 1), dtype=bool)), 2, 0),
+        (_Sprite(2, 3, mask), 27, 0),
+    ]
+    result, flips = collage._face_edges(
+        placed, ["left", "forward", "right"], [False] * 3, [Image.new("L", (3, 2))] * 3, (30, 2), 2
+    )
+    assert not any(flips)
+    assert result == placed
+
+
 def _sprites(count: int = 8) -> list[_Sprite]:
     """Birds of a few sizes, largest first, as _layout hands them to a packer."""
     return [

@@ -5,6 +5,13 @@
 The admin page's Detector tab counts every bird your station has heard without art, and opens a Missing bird issue
 with the list pre-filled or copies it. If you like logs: `journalctl -u fugleramme-frame | grep "No artwork"` lists the ones it skipped recently.
 
+## Adding a photograph
+
+For **Photo**, follow `assets/artwork/photo/README.md` in the checkout.
+It includes a preview you can run without a detector, the steps for cutting
+a photograph and an example credit. Keep the background transparent and skip
+the paper halo. The instructions below are for illustrations.
+
 ## Source an image
 
 Wikimedia Commons is a good place to find public domain artwork. Search for the scientific

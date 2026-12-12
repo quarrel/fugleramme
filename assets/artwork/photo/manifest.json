@@ -1,0 +1,1501 @@
+{
+  "birds/acanthiza-pusilla.webp": {
+    "source": "Jonno Downes",
+    "url": "https://www.inaturalist.org/photos/165751283",
+    "pose": "branch",
+    "medium": "photo",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "direction": "left"
+  },
+  "birds/acanthorhynchus-tenuirostris-2.webp": {
+    "source": "Rod Waddington",
+    "url": "https://www.flickr.com/photos/64607715@N05/39232553925",
+    "pose": "flight",
+    "medium": "photo",
+    "licence": "CC BY-SA 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "direction": "right"
+  },
+  "birds/acanthorhynchus-tenuirostris.webp": {
+    "source": "Jonno Downes",
+    "url": "https://www.inaturalist.org/photos/302660145",
+    "pose": "branch",
+    "medium": "photo",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "direction": "right"
+  },
+  "birds/acridotheres-tristis-2.webp": {
+    "source": "Mildeep",
+    "url": "https://commons.wikimedia.org/wiki/File:Common-Myna1.jpg",
+    "pose": "flight",
+    "medium": "photo",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "direction": "left"
+  },
+  "birds/acridotheres-tristis.webp": {
+    "source": "Wang (Tom) ZiYi",
+    "url": "https://www.inaturalist.org/photos/605600624",
+    "pose": "branch",
+    "medium": "photo",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "direction": "right"
+  },
+  "birds/actitis-hypoleucos-2.webp": {
+    "source": "Imran Shah",
+    "url": "https://commons.wikimedia.org/wiki/File:Common_Sandpiper_%28Actitis_hypoleucos%29_%2828467152952%29.jpg",
+    "pose": "flight",
+    "medium": "photo",
+    "licence": "CC BY-SA 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "direction": "right"
+  },
+  "birds/actitis-hypoleucos.webp": {
+    "source": "Rison Thumboor",
+    "url": "https://commons.wikimedia.org/wiki/File:Common_sandpiper._%2824563969818%29.jpg",
+    "pose": "ground",
+    "medium": "photo",
+    "licence": "CC BY 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+    "direction": "right"
+  },
+  "birds/alcedo-atthis-2.webp": {
+    "source": "Prasan Shrestha",
+    "url": "https://commons.wikimedia.org/wiki/File:Common_kingfisher_in_flight.jpg",
+    "pose": "flight",
+    "medium": "photo",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "direction": "right"
+  },
+  "birds/alcedo-atthis-3.webp": {
+    "source": "Alexis Lours",
+    "url": "https://www.inaturalist.org/photos/163772236",
+    "pose": "branch",
+    "medium": "photo",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "direction": "left"
+  },
+  "birds/alcedo-atthis.webp": {
+    "source": "Charles J. Sharp",
+    "url": "https://commons.wikimedia.org/wiki/File:Common_kingfisher_%28Alcedo_atthis_ispida%29_female.jpg",
+    "pose": "branch",
+    "medium": "photo",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "direction": "right"
+  },
+  "birds/alisterus-scapularis-2.webp": {
+    "source": "John Cull",
+    "url": "https://www.inaturalist.org/photos/536898982",
+    "pose": "flight",
+    "medium": "photo",
+    "licence": "CC0 1.0",
+    "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "direction": "forward"
+  },
+  "birds/alisterus-scapularis.webp": {
+    "source": "Andrew Allen",
+    "url": "https://www.inaturalist.org/photos/323012092",
+    "pose": "branch",
+    "medium": "photo",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "direction": "left"
+  },
+  "birds/anas-castanea-2.webp": {
+    "source": "Ed Dunens",
+    "url": "https://commons.wikimedia.org/wiki/File:Chestnut_Teal_(15428113643).jpg",
+    "pose": "flight",
+    "medium": "photo",
+    "licence": "CC BY 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+    "direction": "right"
+  },
+  "birds/anas-castanea.webp": {
+    "source": "John Cull",
+    "url": "https://www.inaturalist.org/photos/305725480",
+    "pose": "ground",
+    "medium": "photo",
+    "licence": "CC0 1.0",
+    "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "direction": "right"
+  },
+  "birds/anas-gracilis-2.webp": {
+    "source": "Mike Bowie",
+    "url": "https://www.inaturalist.org/photos/607763446",
+    "pose": "flight",
+    "medium": "photo",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "direction": "left"
+  },
+  "birds/anas-gracilis.webp": {
+    "source": "Stephen Matthews",
+    "url": "https://www.inaturalist.org/photos/108145515",
+    "pose": "ground",
+    "medium": "photo",
+    "licence": "CC0 1.0",
+    "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "direction": "left"
+  },
+  "birds/anas-platyrhynchos-2.webp": {
+    "source": "Keith",
+    "url": "https://commons.wikimedia.org/wiki/File:Anas_platyrhynchos_-New_Jersey_-USA_-male_flying-8.jpg",
+    "pose": "flight",
+    "medium": "photo",
+    "licence": "CC BY 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+    "direction": "left"
+  },
+  "birds/anas-platyrhynchos-3.webp": {
+    "source": "Philip Schaffer",
+    "url": "https://www.inaturalist.org/photos/248214805",
+    "pose": "water",
+    "medium": "photo",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "direction": "forward"
+  },
+  "birds/anas-platyrhynchos-4.webp": {
+    "source": "Alan D. Wilson (www.naturespicsonline.com)",
+    "url": "https://commons.wikimedia.org/wiki/File:Male_mallard_flight03_-_natures_pics.jpg",
+    "pose": "flight",
+    "medium": "photo",
+    "licence": "CC BY-SA 2.5",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/2.5/",
+    "direction": "left"
+  },
+  "birds/anas-platyrhynchos.webp": {
+    "source": "Acarpentier",
+    "url": "https://commons.wikimedia.org/wiki/File:Male_mallard_duck_2.jpg",
+    "pose": "ground",
+    "medium": "photo",
+    "licence": "CC BY 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+    "direction": "right"
+  },
+  "birds/anas-superciliosa-2.webp": {
+    "source": "John Cull",
+    "url": "https://www.inaturalist.org/photos/332459258",
+    "pose": "flight",
+    "medium": "photo",
+    "licence": "CC0 1.0",
+    "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "direction": "right"
+  },
+  "birds/anas-superciliosa.webp": {
+    "source": "John Cull",
+    "url": "https://www.inaturalist.org/photos/160250860",
+    "pose": "ground",
+    "medium": "photo",
+    "licence": "CC0 1.0",
+    "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "direction": "left"
+  },
+  "birds/anthochaera-chrysoptera.webp": {
+    "source": "Adam Jackson",
+    "url": "https://www.inaturalist.org/photos/471936421",
+    "pose": "branch",
+    "medium": "photo",
+    "licence": "CC0 1.0",
+    "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "direction": "right"
+  },
+  "birds/ardea-alba-2.webp": {
+    "source": "Вячеслав Юсупов",
+    "url": "https://www.inaturalist.org/photos/216588370",
+    "pose": "flight",
+    "medium": "photo",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "direction": "right"
+  },
+  "birds/ardea-alba.webp": {
+    "source": "Hydrocycler (Elizabeth Dougherty)",
+    "url": "https://www.inaturalist.org/photos/455127586",
+    "pose": "ground",
+    "medium": "photo",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "direction": "left"
+  },
+  "birds/ardea-cinerea-2.webp": {
+    "source": "Dinkum",
+    "url": "https://commons.wikimedia.org/wiki/File:Ardea_cinerea_in_flight.jpg",
+    "pose": "flight",
+    "medium": "photo",
+    "licence": "CC0 1.0",
+    "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "direction": "left"
+  },
+  "birds/ardea-cinerea.webp": {
+    "source": "Shino jacob koottanad",
+    "url": "https://commons.wikimedia.org/wiki/File:Grey_heron_%28Ardea_cinerea%29_image.jpg",
+    "pose": "ground",
+    "medium": "photo",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "direction": "right"
+  },
+  "birds/ardea-pacifica-2.webp": {
+    "source": "Andrew Allen",
+    "url": "https://www.inaturalist.org/photos/148265234",
+    "pose": "flight",
+    "medium": "photo",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "direction": "right"
+  },
+  "birds/ardea-pacifica.webp": {
+    "source": "Thomas Jaeger",
+    "url": "https://www.inaturalist.org/photos/450520732",
+    "pose": "ground",
+    "medium": "photo",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "direction": "left"
+  },
+  "birds/burhinus-grallarius-2.webp": {
+    "source": "Steve Dew",
+    "url": "https://www.flickr.com/photos/107368995@N04/47366039222",
+    "pose": "flight",
+    "medium": "photo",
+    "licence": "CC BY 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+    "direction": "right"
+  },
+  "birds/burhinus-grallarius.webp": {
+    "source": "Andrew Allen",
+    "url": "https://www.inaturalist.org/photos/60111823",
+    "pose": "ground",
+    "medium": "photo",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "direction": "right"
+  },
+  "birds/cacatua-galerita-2.webp": {
+    "source": "Charles J. Sharp",
+    "url": "https://commons.wikimedia.org/wiki/File:Sulphur-crested_cockatoo_%28Cacatua_galerita_galerita%29_in_flight_Mount_Pleasant.jpg",
+    "pose": "flight",
+    "medium": "photo",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "direction": "right"
+  },
+  "birds/cacatua-galerita-3.webp": {
+    "source": "Simon A",
+    "url": "https://www.inaturalist.org/photos/696260907",
+    "pose": "ground",
+    "medium": "photo",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "direction": "left"
+  },
+  "birds/cacatua-galerita-4.webp": {
+    "source": "Jean-Paul Boerekamps",
+    "url": "https://www.inaturalist.org/photos/210513650",
+    "pose": "branch",
+    "medium": "photo",
+    "licence": "CC0 1.0",
+    "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "direction": "right"
+  },
+  "birds/cacatua-galerita.webp": {
+    "source": "Ffyfejam (Bevlea Ross)",
+    "url": "https://commons.wikimedia.org/wiki/File:Sulphur_Crested_Cockatoo.jpg",
+    "pose": "branch",
+    "medium": "photo",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "direction": "left"
+  },
+  "birds/cacatua-sanguinea-2.webp": {
+    "source": "Charles J. Sharp",
+    "url": "https://commons.wikimedia.org/wiki/File:Little_corella_(Cacatua_sanguinea_gymnopis)_in_flight_Blanchetown.jpg",
+    "pose": "flight",
+    "medium": "photo",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "direction": "right"
+  },
+  "birds/cacatua-sanguinea.webp": {
+    "source": "Donald Davesne",
+    "url": "https://www.inaturalist.org/photos/608619841",
+    "pose": "branch",
+    "medium": "photo",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "direction": "left"
+  },
+  "birds/caligavis-chrysops.webp": {
+    "source": "JJ Harrison",
+    "url": "https://commons.wikimedia.org/wiki/File:Caligavis_chrysops_-_Lake_Parramatta_Reserve.jpg",
+    "pose": "branch",
+    "medium": "photo",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "direction": "right"
+  },
+  "birds/charadrius-hiaticula-2.webp": {
+    "source": "Arnstein Rønning",
+    "url": "https://commons.wikimedia.org/wiki/File:Charadrius_hiaticula_Lvk.jpg",
+    "pose": "flight",
+    "medium": "photo",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "direction": "left"
+  },
+  "birds/charadrius-hiaticula.webp": {
+    "source": "Charles J. Sharp",
+    "url": "https://commons.wikimedia.org/wiki/File:Common_ringed_plover_%28Charadrius_hiaticula%29_Oppdal.jpg",
+    "pose": "ground",
+    "medium": "photo",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "direction": "right"
+  },
+  "birds/chenonetta-jubata-2.webp": {
+    "source": "Sheba_Also 43,000 photos",
+    "url": "https://commons.wikimedia.org/wiki/File:Ducks_Flying_Past-01%2B_(207858535).jpg",
+    "pose": "flight",
+    "medium": "photo",
+    "licence": "CC BY-SA 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "direction": "right"
+  },
+  "birds/chenonetta-jubata-3.webp": {
+    "source": "Barb",
+    "url": "https://www.inaturalist.org/photos/492199479",
+    "pose": "water",
+    "medium": "photo",
+    "licence": "CC0 1.0",
+    "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "direction": "left"
+  },
+  "birds/chenonetta-jubata.webp": {
+    "source": "Paul Asman and Jill Lenoble",
+    "url": "https://commons.wikimedia.org/wiki/File:Australian_wood_duck_Chenonetta_jubata_(8183941938).jpg",
+    "pose": "ground",
+    "medium": "photo",
+    "licence": "CC BY 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+    "direction": "left"
+  },
+  "birds/chloris-chloris-2.webp": {
+    "source": "caroline legg",
+    "url": "https://commons.wikimedia.org/wiki/File:Greenfinch_-_Carduelis_chloris_(52611860450).jpg",
+    "pose": "flight",
+    "medium": "photo",
+    "licence": "CC BY 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+    "direction": "right"
+  },
+  "birds/chloris-chloris.webp": {
+    "source": "Martin Kunz",
+    "url": "https://commons.wikimedia.org/wiki/File:Chloris_chloris_(profile).jpg",
+    "pose": "branch",
+    "medium": "photo",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "direction": "left"
+  },
+  "birds/chroicocephalus-novaehollandiae-2.webp": {
+    "source": "Lucas Benaiche",
+    "url": "https://www.inaturalist.org/photos/769522213",
+    "pose": "flight",
+    "medium": "photo",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "direction": "right"
+  },
+  "birds/chroicocephalus-novaehollandiae.webp": {
+    "source": "tobyyy",
+    "url": "https://www.inaturalist.org/photos/99958439",
+    "pose": "ground",
+    "medium": "photo",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "direction": "left"
+  },
+  "birds/colluricincla-harmonica.webp": {
+    "source": "John Cull",
+    "url": "https://www.inaturalist.org/photos/370222618",
+    "pose": "branch",
+    "medium": "photo",
+    "licence": "CC0 1.0",
+    "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "direction": "right"
+  },
+  "birds/coracina-novaehollandiae-2.webp": {
+    "source": "Thomas Jaeger",
+    "url": "https://www.inaturalist.org/photos/356468565",
+    "pose": "flight",
+    "medium": "photo",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "direction": "right"
+  },
+  "birds/coracina-novaehollandiae.webp": {
+    "source": "Jan Ebr & Ivana Ebrová",
+    "url": "https://www.inaturalist.org/photos/117256551",
+    "pose": "branch",
+    "medium": "photo",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "direction": "left"
+  },
+  "birds/cormobates-leucophaea.webp": {
+    "source": "Joshua S. Martin",
+    "url": "https://www.inaturalist.org/photos/346805228",
+    "pose": "branch",
+    "medium": "photo",
+    "licence": "CC0 1.0",
+    "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "direction": "left"
+  },
+  "birds/corvus-coronoides-2.webp": {
+    "source": "Patrick_K59",
+    "url": "https://commons.wikimedia.org/wiki/File:Corvus_coronoides_-Victoria,_Australia-8_(2).jpg",
+    "pose": "flight",
+    "medium": "photo",
+    "licence": "CC BY 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by/2.0",
+    "direction": "right"
+  },
+  "birds/corvus-coronoides.webp": {
+    "source": "JJ Harrison",
+    "url": "https://commons.wikimedia.org/wiki/File:Corvus_coronoides_-_Doughboy_Head.jpg",
+    "pose": "ground",
+    "medium": "photo",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "direction": "left"
+  },
+  "birds/corvus-mellori-2.webp": {
+    "source": "2020 David Jenkins (birdsaspoetry.com)",
+    "url": "https://commons.wikimedia.org/wiki/File:Little_Raven_Home_Improvements_%2850063763648%29.jpg",
+    "pose": "flight",
+    "medium": "photo",
+    "licence": "CC BY 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+    "direction": "left"
+  },
+  "birds/corvus-mellori.webp": {
+    "source": "Thomas Jaeger",
+    "url": "https://commons.wikimedia.org/wiki/File:Corvus_mellori_307653602.jpg",
+    "pose": "branch",
+    "medium": "photo",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "direction": "right"
+  },
+  "birds/cracticus-nigrogularis-2.webp": {
+    "source": "Martin Rady",
+    "url": "https://www.inaturalist.org/photos/293552745",
+    "pose": "flight",
+    "medium": "photo",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "direction": "right"
+  },
+  "birds/cracticus-nigrogularis.webp": {
+    "source": "Graham Winterflood",
+    "url": "https://commons.wikimedia.org/wiki/File:Piedbutcherbirduluru.jpg",
+    "pose": "branch",
+    "medium": "photo",
+    "licence": "CC BY-SA 2.5",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/2.5",
+    "direction": "right"
+  },
+  "birds/cracticus-torquatus-2.webp": {
+    "source": "Thomas Jaeger",
+    "url": "https://www.inaturalist.org/photos/548295354",
+    "pose": "flight",
+    "medium": "photo",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "direction": "right"
+  },
+  "birds/cracticus-torquatus.webp": {
+    "source": "graeme lunt",
+    "url": "https://commons.wikimedia.org/wiki/File:Cracticus_torquatus_329910403.jpg",
+    "pose": "branch",
+    "medium": "photo",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0",
+    "direction": "right"
+  },
+  "birds/cygnus-atratus-2.webp": {
+    "source": "JJ Harrison",
+    "url": "https://commons.wikimedia.org/wiki/File:Black_Swan_in_Flight.jpg",
+    "pose": "flight",
+    "medium": "photo",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "direction": "left"
+  },
+  "birds/cygnus-atratus.webp": {
+    "source": "Barb",
+    "url": "https://www.inaturalist.org/photos/520630124",
+    "pose": "ground",
+    "medium": "photo",
+    "licence": "CC0 1.0",
+    "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "direction": "left"
+  },
+  "birds/dacelo-novaeguineae-2.webp": {
+    "source": "Jim Bendon",
+    "url": "https://commons.wikimedia.org/wiki/File:Kookaburra_7_(6949792528).jpg",
+    "pose": "flight",
+    "medium": "photo",
+    "licence": "CC BY-SA 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "direction": "left"
+  },
+  "birds/dacelo-novaeguineae.webp": {
+    "source": "Charles J. Sharp",
+    "url": "https://commons.wikimedia.org/wiki/File:Laughing_kookaburra_(Dacelo_novaeguineae_novaeguineae)_Hobart.jpg",
+    "pose": "branch",
+    "medium": "photo",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "direction": "right"
+  },
+  "birds/egretta-novaehollandiae-2.webp": {
+    "source": "Gronk Oz",
+    "url": "https://commons.wikimedia.org/wiki/File:White-faced_heron_in_flight.jpg",
+    "pose": "flight",
+    "medium": "photo",
+    "licence": "CC0 1.0",
+    "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "direction": "right"
+  },
+  "birds/egretta-novaehollandiae.webp": {
+    "source": "Paul Whitington",
+    "url": "https://www.inaturalist.org/photos/247465529",
+    "pose": "ground",
+    "medium": "photo",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "direction": "left"
+  },
+  "birds/elanus-axillaris-2.webp": {
+    "source": "Terra Occ",
+    "url": "https://www.inaturalist.org/photos/30844935",
+    "pose": "flight",
+    "medium": "photo",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "direction": "left"
+  },
+  "birds/elanus-axillaris.webp": {
+    "source": "John Cull",
+    "url": "https://www.inaturalist.org/photos/329614971",
+    "pose": "branch",
+    "medium": "photo",
+    "licence": "CC0 1.0",
+    "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "direction": "left"
+  },
+  "birds/eolophus-roseicapilla-2.webp": {
+    "source": "Charles J. Sharp",
+    "url": "https://commons.wikimedia.org/wiki/File:Galah_%28Eolophus_roseicapilla%29_female_in_flight_Mount_Pleasant.jpg",
+    "pose": "flight",
+    "medium": "photo",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "direction": "left"
+  },
+  "birds/eolophus-roseicapilla-3.webp": {
+    "source": "David Gobbett",
+    "url": "https://www.inaturalist.org/photos/599716098",
+    "pose": "branch",
+    "medium": "photo",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "direction": "forward"
+  },
+  "birds/eolophus-roseicapilla.webp": {
+    "source": "Andrew Allen",
+    "url": "https://www.inaturalist.org/photos/147415773",
+    "pose": "ground",
+    "medium": "photo",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "direction": "left"
+  },
+  "birds/eopsaltria-australis-2.webp": {
+    "source": "Jonno Downes",
+    "url": "https://www.inaturalist.org/photos/539473806",
+    "pose": "flight",
+    "medium": "photo",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "direction": "forward"
+  },
+  "birds/eopsaltria-australis.webp": {
+    "source": "Andrew Allen",
+    "url": "https://www.inaturalist.org/photos/49040451",
+    "pose": "ground",
+    "medium": "photo",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "direction": "left"
+  },
+  "birds/eudynamys-orientalis-2.webp": {
+    "source": "Adam Jackson",
+    "url": "https://www.inaturalist.org/photos/469428335",
+    "pose": "flight",
+    "medium": "photo",
+    "licence": "CC0 1.0",
+    "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "direction": "right"
+  },
+  "birds/eudynamys-orientalis.webp": {
+    "source": "Adam Jackson",
+    "url": "https://www.inaturalist.org/photos/469428338",
+    "pose": "branch",
+    "medium": "photo",
+    "licence": "CC0 1.0",
+    "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "direction": "right"
+  },
+  "birds/falco-berigora-2.webp": {
+    "source": "Third Silence",
+    "url": "https://www.inaturalist.org/photos/767701682",
+    "pose": "flight",
+    "medium": "photo",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "direction": "left"
+  },
+  "birds/falco-berigora.webp": {
+    "source": "Graham Winterflood",
+    "url": "https://www.inaturalist.org/photos/55726662",
+    "pose": "branch",
+    "medium": "photo",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "direction": "left"
+  },
+  "birds/falco-peregrinus-2.webp": {
+    "source": "Kytabu",
+    "url": "https://commons.wikimedia.org/wiki/File:Peregrine_falcon_(Falco_peregrinus)_in_flight,_Cape_Baily,_Kamay_Botany_Bay_NSW_Jun_2022.jpg",
+    "pose": "flight",
+    "medium": "photo",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "direction": "forward"
+  },
+  "birds/falco-peregrinus.webp": {
+    "source": "Teddy Llovet",
+    "url": "https://commons.wikimedia.org/wiki/File:PeregrineFalconperched.jpg",
+    "pose": "ground",
+    "medium": "photo",
+    "licence": "CC BY 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+    "direction": "right"
+  },
+  "birds/fulica-atra-2.webp": {
+    "source": "Luiz Lapa",
+    "url": "https://commons.wikimedia.org/wiki/File:Galeir%C3%A3o,_Coot_(50501136202).jpg",
+    "pose": "flight",
+    "medium": "photo",
+    "licence": "CC BY 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+    "direction": "left"
+  },
+  "birds/fulica-atra-3.webp": {
+    "source": "Daniel Ghyselinck",
+    "url": "https://www.inaturalist.org/photos/608664567",
+    "pose": "water",
+    "medium": "photo",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "direction": "left"
+  },
+  "birds/fulica-atra.webp": {
+    "source": "Alexis Lours",
+    "url": "https://commons.wikimedia.org/wiki/File:Eurasian_Coot_2026_01_04_05.jpg",
+    "pose": "ground",
+    "medium": "photo",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "direction": "left"
+  },
+  "birds/gallinula-chloropus-2.webp": {
+    "source": "Imran Shah",
+    "url": "https://commons.wikimedia.org/wiki/File:Common_Moorhen_(Gallinula_chloropus)_(49249725853).jpg",
+    "pose": "flight",
+    "medium": "photo",
+    "licence": "CC BY-SA 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "direction": "left"
+  },
+  "birds/gallinula-chloropus.webp": {
+    "source": "Alexis Lours",
+    "url": "https://commons.wikimedia.org/wiki/File:Common_moorhen_(Gallinula_chloropus)_France.jpg",
+    "pose": "ground",
+    "medium": "photo",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "direction": "right"
+  },
+  "birds/gallinula-tenebrosa.webp": {
+    "source": "Lucas Benaiche",
+    "url": "https://www.inaturalist.org/photos/772598276",
+    "pose": "ground",
+    "medium": "photo",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "direction": "left"
+  },
+  "birds/grallina-cyanoleuca-2.webp": {
+    "source": "Charles J. Sharp",
+    "url": "https://commons.wikimedia.org/wiki/File:Magpie-lark_%28Grallina_cyanoleuca_cyanoleuca%29_female_in_flight_Blanchetown.jpg",
+    "pose": "flight",
+    "medium": "photo",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "direction": "right"
+  },
+  "birds/grallina-cyanoleuca.webp": {
+    "source": "rBirdy",
+    "url": "https://www.inaturalist.org/photos/508151386",
+    "pose": "ground",
+    "medium": "photo",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "direction": "left"
+  },
+  "birds/gymnorhina-tibicen-2.webp": {
+    "source": "2024 David Jenkins (birdsaspoetry.com)",
+    "url": "https://commons.wikimedia.org/wiki/File:Australian_Magpie%E2%80%A6_Full_Glide.jpg",
+    "pose": "flight",
+    "medium": "photo",
+    "licence": "CC BY 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+    "direction": "forward"
+  },
+  "birds/gymnorhina-tibicen-3.webp": {
+    "source": "Pierre Tellier",
+    "url": "https://www.inaturalist.org/photos/445200983",
+    "pose": "ground",
+    "medium": "photo",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "direction": "left"
+  },
+  "birds/gymnorhina-tibicen.webp": {
+    "source": "Bernard DUPONT",
+    "url": "https://commons.wikimedia.org/wiki/File:Australian_Magpie_%28Gymnorhina_tibicen%29_%2810087114694%29.jpg",
+    "pose": "branch",
+    "medium": "photo",
+    "licence": "CC BY-SA 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "direction": "right"
+  },
+  "birds/haematopus-longirostris-2.webp": {
+    "source": "John Cull",
+    "url": "https://www.inaturalist.org/photos/342346131",
+    "pose": "flight",
+    "medium": "photo",
+    "licence": "CC0 1.0",
+    "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "direction": "right"
+  },
+  "birds/haematopus-longirostris.webp": {
+    "source": "dhfischer",
+    "url": "https://www.inaturalist.org/photos/772088619",
+    "pose": "ground",
+    "medium": "photo",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "direction": "left"
+  },
+  "birds/haliastur-sphenurus-2.webp": {
+    "source": "Jeremy James",
+    "url": "https://www.inaturalist.org/photos/624385924",
+    "pose": "flight",
+    "medium": "photo",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "direction": "left"
+  },
+  "birds/haliastur-sphenurus.webp": {
+    "source": "Andrew Allen",
+    "url": "https://www.inaturalist.org/photos/693202312",
+    "pose": "branch",
+    "medium": "photo",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "direction": "right"
+  },
+  "birds/hirundo-neoxena-2.webp": {
+    "source": "Saryu Mae 前 朝琉",
+    "url": "https://www.inaturalist.org/photos/465156965",
+    "pose": "flight",
+    "medium": "photo",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "direction": "right"
+  },
+  "birds/hirundo-neoxena.webp": {
+    "source": "Shane Walker",
+    "url": "https://www.inaturalist.org/photos/53141530",
+    "pose": "branch",
+    "medium": "photo",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "direction": "forward"
+  },
+  "birds/hydroprogne-caspia-2.webp": {
+    "source": "JJ Harrison",
+    "url": "https://commons.wikimedia.org/wiki/File:Caspian_Tern_3_-_Lake_Wollumboola.jpg",
+    "pose": "flight",
+    "medium": "photo",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "direction": "left"
+  },
+  "birds/hydroprogne-caspia.webp": {
+    "source": "Dick Daniels",
+    "url": "https://commons.wikimedia.org/wiki/File:Caspian_Tern_%28Hydroprogne_caspia%29_RWD.jpg",
+    "pose": "ground",
+    "medium": "photo",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "direction": "right"
+  },
+  "birds/icthyophaga-leucogaster-2.webp": {
+    "source": "Charles J. Sharp",
+    "url": "https://commons.wikimedia.org/wiki/File:White-bellied_fish_eagle_%28Haliaeetus_leucogaster%29_juvenile_in_flight.jpg",
+    "pose": "flight",
+    "medium": "photo",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "direction": "right"
+  },
+  "birds/icthyophaga-leucogaster.webp": {
+    "source": "SUBHASHGHULE",
+    "url": "https://www.inaturalist.org/photos/693890747",
+    "pose": "branch",
+    "medium": "photo",
+    "licence": "CC0 1.0",
+    "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "direction": "right"
+  },
+  "birds/malurus-cyaneus-2.webp": {
+    "source": "Jan Ebr & Ivana Ebrová",
+    "url": "https://www.inaturalist.org/photos/117255681",
+    "pose": "ground",
+    "medium": "photo",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "direction": "right"
+  },
+  "birds/malurus-cyaneus.webp": {
+    "source": "Andrew Allen",
+    "url": "https://www.inaturalist.org/photos/222119092",
+    "pose": "branch",
+    "medium": "photo",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "direction": "right"
+  },
+  "birds/manorina-melanocephala-2.webp": {
+    "source": "I Am birdsaspoetry.com",
+    "url": "https://commons.wikimedia.org/wiki/File:Noisy_Miner_Incoming_%2850045662353%29.jpg",
+    "pose": "flight",
+    "medium": "photo",
+    "licence": "CC BY 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+    "direction": "right"
+  },
+  "birds/manorina-melanocephala-3.webp": {
+    "source": "Ged Tranter",
+    "url": "https://www.inaturalist.org/photos/319024238",
+    "pose": "branch",
+    "medium": "photo",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "direction": "right"
+  },
+  "birds/manorina-melanocephala.webp": {
+    "source": "Quartl",
+    "url": "https://commons.wikimedia.org/wiki/File:Manorina_melanocephala_qtl1.jpg",
+    "pose": "branch",
+    "medium": "photo",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "direction": "left"
+  },
+  "birds/meliphaga-lewinii-2.webp": {
+    "source": "Jim Bendon",
+    "url": "https://commons.wikimedia.org/wiki/File:Honeyeater_and_wagtail_(7097302105).jpg",
+    "pose": "flight",
+    "medium": "photo",
+    "licence": "CC BY-SA 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "direction": "right"
+  },
+  "birds/meliphaga-lewinii.webp": {
+    "source": "Tim",
+    "url": "https://www.inaturalist.org/photos/336636563",
+    "pose": "branch",
+    "medium": "photo",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "direction": "left"
+  },
+  "birds/microcarbo-melanoleucos-2.webp": {
+    "source": "Jim Bendon",
+    "url": "https://commons.wikimedia.org/wiki/File:Little_pied_cormorant_(14827592003).jpg",
+    "pose": "flight",
+    "medium": "photo",
+    "licence": "CC BY-SA 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "direction": "right"
+  },
+  "birds/microcarbo-melanoleucos.webp": {
+    "source": "Charles J. Sharp",
+    "url": "https://commons.wikimedia.org/wiki/File:Little_pied_cormorant_(Microcarbo_melanoleucos)_Freycinet.jpg",
+    "pose": "ground",
+    "medium": "photo",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "direction": "left"
+  },
+  "birds/myzomela-sanguinolenta.webp": {
+    "source": "JJ Harrison",
+    "url": "https://commons.wikimedia.org/wiki/File:Myzomela_sanguinolenta_1_-_Windsor_Downs_Nature_Reserve.jpg",
+    "pose": "branch",
+    "medium": "photo",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "direction": "left"
+  },
+  "birds/neochmia-temporalis.webp": {
+    "source": "JJ Harrison",
+    "url": "https://commons.wikimedia.org/wiki/File:Neochmia_temporalis_-_Jerrabomberra_Wetlands.jpg",
+    "pose": "branch",
+    "medium": "photo",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "direction": "left"
+  },
+  "birds/numenius-phaeopus-2.webp": {
+    "source": "Charles J. Sharp",
+    "url": "https://commons.wikimedia.org/wiki/File:Whimbrel_%28Numenius_phaeopus%29_in_flight_Myrar.jpg",
+    "pose": "flight",
+    "medium": "photo",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "direction": "left"
+  },
+  "birds/numenius-phaeopus.webp": {
+    "source": "Hobbyfotowiki",
+    "url": "https://commons.wikimedia.org/wiki/File:Whimbrel_%28Fuerteventura%29.jpg",
+    "pose": "ground",
+    "medium": "photo",
+    "licence": "CC0 1.0",
+    "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "direction": "right"
+  },
+  "birds/nycticorax-nycticorax-2.webp": {
+    "source": "Charles J. Sharp",
+    "url": "https://commons.wikimedia.org/wiki/File:Black-crowned_night_heron_%28Nycticorax_nycticorax%29_in_flight.jpg",
+    "pose": "flight",
+    "medium": "photo",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "direction": "left"
+  },
+  "birds/nycticorax-nycticorax.webp": {
+    "source": "Stickpen",
+    "url": "https://commons.wikimedia.org/wiki/File:Nycticoraxnycticorax.jpg",
+    "pose": "branch",
+    "medium": "photo",
+    "licence": "Public domain",
+    "licence_url": "https://commons.wikimedia.org/wiki/File:Nycticoraxnycticorax.jpg",
+    "direction": "left"
+  },
+  "birds/ocyphaps-lophotes-2.webp": {
+    "source": "Jim Bendon",
+    "url": "https://commons.wikimedia.org/wiki/File:Crested_pigeon_%2812871374835%29.jpg",
+    "pose": "flight",
+    "medium": "photo",
+    "licence": "CC BY-SA 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "direction": "left"
+  },
+  "birds/ocyphaps-lophotes.webp": {
+    "source": "Charles J. Sharp",
+    "url": "https://commons.wikimedia.org/wiki/File:Crested_pigeon_%28Ocyphaps_lophotes_lophotes%29_Sydney.jpg",
+    "pose": "branch",
+    "medium": "photo",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "direction": "left"
+  },
+  "birds/oriolus-sagittatus.webp": {
+    "source": "Andrew Allen",
+    "url": "https://www.inaturalist.org/photos/49469942",
+    "pose": "branch",
+    "medium": "photo",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "direction": "right"
+  },
+  "birds/pandion-haliaetus-2.webp": {
+    "source": "Ron Bondy",
+    "url": "https://www.inaturalist.org/photos/762263068",
+    "pose": "flight",
+    "medium": "photo",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "direction": "left"
+  },
+  "birds/pandion-haliaetus.webp": {
+    "source": "Judy Gallagher",
+    "url": "https://www.inaturalist.org/photos/171147708",
+    "pose": "branch",
+    "medium": "photo",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "direction": "forward"
+  },
+  "birds/pelecanus-conspicillatus-2.webp": {
+    "source": "Charles J. Sharp",
+    "url": "https://commons.wikimedia.org/wiki/File:Australian_pelican_%28Pelecanus_conspicillatus%29_in_flight_Blanchetown.jpg",
+    "pose": "flight",
+    "medium": "photo",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "direction": "right"
+  },
+  "birds/pelecanus-conspicillatus.webp": {
+    "source": "John Cull",
+    "url": "https://www.inaturalist.org/photos/267284936",
+    "pose": "ground",
+    "medium": "photo",
+    "licence": "CC0 1.0",
+    "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "direction": "left"
+  },
+  "birds/phalacrocorax-carbo-2.webp": {
+    "source": "Charles J. Sharp",
+    "url": "https://commons.wikimedia.org/wiki/File:Great_cormorant_(Phalacrocorax_carbo)_in_flight_Blanchetown.jpg",
+    "pose": "flight",
+    "medium": "photo",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "direction": "left"
+  },
+  "birds/phalacrocorax-carbo.webp": {
+    "source": "JJ Harrison",
+    "url": "https://commons.wikimedia.org/wiki/File:Phalacrocorax_carbo_Vic.jpg",
+    "pose": "branch",
+    "medium": "photo",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "direction": "right"
+  },
+  "birds/phalacrocorax-sulcirostris-2.webp": {
+    "source": "William Harland",
+    "url": "https://www.inaturalist.org/photos/716535766",
+    "pose": "flight",
+    "medium": "photo",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "direction": "left"
+  },
+  "birds/phalacrocorax-sulcirostris.webp": {
+    "source": "ian_mcallan",
+    "url": "https://www.inaturalist.org/photos/755848214",
+    "pose": "branch",
+    "medium": "photo",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "direction": "left"
+  },
+  "birds/platalea-regia-2.webp": {
+    "source": "William Harland",
+    "url": "https://www.inaturalist.org/photos/339149356",
+    "pose": "flight",
+    "medium": "photo",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "direction": "right"
+  },
+  "birds/platalea-regia.webp": {
+    "source": "John Cull",
+    "url": "https://www.inaturalist.org/photos/360236755",
+    "pose": "branch",
+    "medium": "photo",
+    "licence": "CC0 1.0",
+    "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "direction": "left"
+  },
+  "birds/platycercus-eximius-2.webp": {
+    "source": "John Cull",
+    "url": "https://www.inaturalist.org/photos/281184952",
+    "pose": "flight",
+    "medium": "photo",
+    "licence": "CC0 1.0",
+    "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "direction": "left"
+  },
+  "birds/platycercus-eximius.webp": {
+    "source": "John Cull",
+    "url": "https://www.inaturalist.org/photos/227842593",
+    "pose": "branch",
+    "medium": "photo",
+    "licence": "CC0 1.0",
+    "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "direction": "left"
+  },
+  "birds/podargus-strigoides-2.webp": {
+    "source": "John Cull",
+    "url": "https://www.inaturalist.org/photos/744646063",
+    "pose": "branch",
+    "medium": "photo",
+    "licence": "CC0 1.0",
+    "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "direction": "forward"
+  },
+  "birds/podargus-strigoides.webp": {
+    "source": "Greg Tasney",
+    "url": "https://www.inaturalist.org/photos/383872778",
+    "pose": "branch",
+    "medium": "photo",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "direction": "left"
+  },
+  "birds/porphyrio-melanotus-2.webp": {
+    "source": "John Cull",
+    "url": "https://www.inaturalist.org/photos/114499569",
+    "pose": "flight",
+    "medium": "photo",
+    "licence": "CC0 1.0",
+    "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "direction": "left"
+  },
+  "birds/porphyrio-melanotus.webp": {
+    "source": "Donald Davesne",
+    "url": "https://www.inaturalist.org/photos/366968776",
+    "pose": "ground",
+    "medium": "photo",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "direction": "left"
+  },
+  "birds/psophodes-olivaceus.webp": {
+    "source": "pimelea",
+    "url": "https://www.inaturalist.org/photos/333092861",
+    "pose": "ground",
+    "medium": "photo",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "direction": "right"
+  },
+  "birds/ptilonorhynchus-violaceus.webp": {
+    "source": "Proteros",
+    "url": "https://www.inaturalist.org/photos/327364134",
+    "pose": "branch",
+    "medium": "photo",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "direction": "left"
+  },
+  "birds/rhipidura-albiscapa-2.webp": {
+    "source": "Terra Occ",
+    "url": "https://www.inaturalist.org/photos/605509298",
+    "pose": "flight",
+    "medium": "photo",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "direction": "left"
+  },
+  "birds/rhipidura-albiscapa.webp": {
+    "source": "Andrew Allen",
+    "url": "https://www.inaturalist.org/photos/149349973",
+    "pose": "branch",
+    "medium": "photo",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "direction": "left"
+  },
+  "birds/rhipidura-leucophrys-2.webp": {
+    "source": "Dan (via Jim Bendon)",
+    "url": "https://commons.wikimedia.org/wiki/File:Wagtail7_%286951300168%29.jpg",
+    "pose": "flight",
+    "medium": "photo",
+    "licence": "CC BY-SA 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "direction": "right"
+  },
+  "birds/rhipidura-leucophrys.webp": {
+    "source": "Patrick Connolly",
+    "url": "https://www.inaturalist.org/photos/610152725",
+    "pose": "branch",
+    "medium": "photo",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "direction": "left"
+  },
+  "birds/rhipidura-rufifrons.webp": {
+    "source": "Alan Bell",
+    "url": "https://www.inaturalist.org/photos/338678505",
+    "pose": "branch",
+    "medium": "photo",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "direction": "forward"
+  },
+  "birds/scythrops-novaehollandiae-2.webp": {
+    "source": "Adam Jackson",
+    "url": "https://www.inaturalist.org/photos/470197333",
+    "pose": "flight",
+    "medium": "photo",
+    "licence": "CC0 1.0",
+    "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "direction": "left"
+  },
+  "birds/scythrops-novaehollandiae.webp": {
+    "source": "Tim (twan3253)",
+    "url": "https://www.inaturalist.org/photos/113284413",
+    "pose": "branch",
+    "medium": "photo",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "direction": "right"
+  },
+  "birds/sericornis-frontalis.webp": {
+    "source": "John Cull",
+    "url": "https://www.inaturalist.org/photos/599702215",
+    "pose": "branch",
+    "medium": "photo",
+    "licence": "CC0 1.0",
+    "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "direction": "left"
+  },
+  "birds/strepera-graculina-2.webp": {
+    "source": "Tatiana Gerus",
+    "url": "https://commons.wikimedia.org/wiki/File:Pied_Currawong_(_Strepera_graculina).jpg",
+    "pose": "flight",
+    "medium": "photo",
+    "licence": "CC BY 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by/2.0",
+    "direction": "left"
+  },
+  "birds/strepera-graculina.webp": {
+    "source": "JJ Harrison",
+    "url": "https://commons.wikimedia.org/wiki/File:Pied_Currawong_-_Newington.jpg",
+    "pose": "branch",
+    "medium": "photo",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "direction": "right"
+  },
+  "birds/thalasseus-bergii-2.webp": {
+    "source": "avocat",
+    "url": "https://www.inaturalist.org/photos/441857341",
+    "pose": "flight",
+    "medium": "photo",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "direction": "right"
+  },
+  "birds/thalasseus-bergii.webp": {
+    "source": "John Cull",
+    "url": "https://www.inaturalist.org/photos/208915846",
+    "pose": "branch",
+    "medium": "photo",
+    "licence": "CC0 1.0",
+    "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "direction": "right"
+  },
+  "birds/threskiornis-molucca-2.webp": {
+    "source": "Duncan McCaskill",
+    "url": "https://commons.wikimedia.org/wiki/File:Threskiornis_molucca_-Canberra,_Australia_-flying-8.jpg",
+    "pose": "flight",
+    "medium": "photo",
+    "licence": "CC BY 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+    "direction": "right"
+  },
+  "birds/threskiornis-molucca.webp": {
+    "source": "Mark Kriedemann",
+    "url": "https://www.inaturalist.org/photos/52952355",
+    "pose": "ground",
+    "medium": "photo",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "direction": "right"
+  },
+  "birds/todiramphus-sanctus-2.webp": {
+    "source": "Alan Bell",
+    "url": "https://www.inaturalist.org/photos/334901012",
+    "pose": "flight",
+    "medium": "photo",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "direction": "right"
+  },
+  "birds/todiramphus-sanctus.webp": {
+    "source": "Saryu Mae 前 朝琉",
+    "url": "https://www.inaturalist.org/photos/465363188",
+    "pose": "branch",
+    "medium": "photo",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "direction": "right"
+  },
+  "birds/trichoglossus-concinnus-2.webp": {
+    "source": "Thomas Jaeger",
+    "url": "https://www.inaturalist.org/photos/535757263",
+    "pose": "flight",
+    "medium": "photo",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "direction": "forward"
+  },
+  "birds/trichoglossus-concinnus.webp": {
+    "source": "Andrew Allen",
+    "url": "https://www.inaturalist.org/photos/49244634",
+    "pose": "branch",
+    "medium": "photo",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "direction": "right"
+  },
+  "birds/trichoglossus-moluccanus-2.webp": {
+    "source": "Steve Shattuck",
+    "url": "https://commons.wikimedia.org/wiki/File:Trichoglossus_moluccanus%2C_Broulee%2C_NSW%2C_Australia.jpg",
+    "pose": "flight",
+    "medium": "photo",
+    "licence": "CC BY 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+    "direction": "right"
+  },
+  "birds/trichoglossus-moluccanus-3.webp": {
+    "source": "Thomas Mesaglio",
+    "url": "https://www.inaturalist.org/photos/85026236",
+    "pose": "branch",
+    "medium": "photo",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "direction": "left"
+  },
+  "birds/trichoglossus-moluccanus-4.webp": {
+    "source": "Donald Davesne",
+    "url": "https://www.inaturalist.org/photos/314616062",
+    "pose": "branch",
+    "medium": "photo",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "direction": "right"
+  },
+  "birds/trichoglossus-moluccanus.webp": {
+    "source": "Charles J. Sharp",
+    "url": "https://commons.wikimedia.org/wiki/File:Rainbow_lorikeet_%28Trichoglossus_moluccanus_moluccanus%29_Adelaide_2.jpg",
+    "pose": "branch",
+    "medium": "photo",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "direction": "left"
+  },
+  "birds/turdus-merula-2.webp": {
+    "source": "Bengt Nyman",
+    "url": "https://commons.wikimedia.org/wiki/File:NZ7_6931_(51844641169).jpg",
+    "pose": "flight",
+    "medium": "photo",
+    "licence": "CC BY-SA 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "direction": "left"
+  },
+  "birds/turdus-merula.webp": {
+    "source": "Rupdeb (signed DEBRUP)",
+    "url": "https://commons.wikimedia.org/wiki/File:A_male_Blackbird.jpg",
+    "pose": "branch",
+    "medium": "photo",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "direction": "right"
+  },
+  "birds/turdus-philomelos-2.webp": {
+    "source": "Mark Kilner",
+    "url": "https://commons.wikimedia.org/wiki/File:Song_Thrush_(Turdus_philomelos)_in_flight.jpg",
+    "pose": "flight",
+    "medium": "photo",
+    "licence": "CC BY-SA 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "direction": "right"
+  },
+  "birds/turdus-philomelos.webp": {
+    "source": "Karelj",
+    "url": "https://commons.wikimedia.org/wiki/File:Turdus_philomelos_Drozd_zp%C4%9Bvn%C3%BD_1.jpg",
+    "pose": "branch",
+    "medium": "photo",
+    "licence": "Public domain",
+    "licence_url": "https://commons.wikimedia.org/wiki/File:Turdus_philomelos_Drozd_zp%C4%9Bvn%C3%BD_1.jpg",
+    "direction": "left"
+  },
+  "birds/vanellus-miles-2.webp": {
+    "source": "Sardaka",
+    "url": "https://commons.wikimedia.org/wiki/File:Plover_Flying_137.jpg",
+    "pose": "flight",
+    "medium": "photo",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "direction": "left"
+  },
+  "birds/vanellus-miles.webp": {
+    "source": "Sheba_Also 43,000 photos",
+    "url": "https://commons.wikimedia.org/wiki/File:Masked_Lapwing,_Scarborough_Marina,_Queensland_(1385533210).jpg",
+    "pose": "ground",
+    "medium": "photo",
+    "licence": "CC BY-SA 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "direction": "left"
+  },
+  "birds/zanda-funerea-2.webp": {
+    "source": "Thomas Jaeger",
+    "url": "https://www.inaturalist.org/photos/460850635",
+    "pose": "flight",
+    "medium": "photo",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "direction": "right"
+  },
+  "birds/zanda-funerea.webp": {
+    "source": "John Cull",
+    "url": "https://www.inaturalist.org/photos/275706694",
+    "pose": "branch",
+    "medium": "photo",
+    "licence": "CC0 1.0",
+    "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "direction": "right"
+  },
+  "birds/zosterops-lateralis.webp": {
+    "source": "Tom",
+    "url": "https://www.inaturalist.org/photos/589537361",
+    "pose": "branch",
+    "medium": "photo",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "direction": "right"
+  },
+  "perches/banksia-branch.webp": {
+    "region": "oceania",
+    "source": "curtis",
+    "url": "https://commons.wikimedia.org/wiki/File:Banksia_ericifolia_(Edwards).jpg"
+  }
+}

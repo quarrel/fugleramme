@@ -54,7 +54,7 @@
 </table>
 {% endif %}
 {% if terms %}
-<footer><a href="{{ terms[1] }}" target="_blank" rel="noopener">{{ terms[0] }}</a></footer>
+<footer>{{ credit(*terms) }}</footer>
 {% endif %}
 {%- endmacro %}
 

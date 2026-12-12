@@ -23,11 +23,11 @@ from .page import (
     draw_perch,
     fit,
     label_px,
+    paste_art,
     stamp,
     text_mask,
     trim,
 )
-from .paper import PAD, process_sprite
 
 DEFAULT_RESOLUTION = (1600, 1200)
 
@@ -73,9 +73,7 @@ def render_plate(
     art = fit(trim(art_path), (x1 - x0, max(1, y1 - y0 - caption)))
 
     y = y0 + (y1 - y0 - art.height - caption) // 2
-    origin = (x0 + (x1 - x0 - art.width) // 2 - PAD, y - PAD)
-    proc = process_sprite(art, origin, textured=textured)
-    canvas.paste(proc, origin, proc)
+    paste_art(canvas, art, (x0 + (x1 - x0 - art.width) // 2, y), art_path, textured)
 
     y += art.height
     for mask, gap in lines:

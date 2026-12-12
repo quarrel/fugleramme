@@ -177,6 +177,19 @@ def _detector_tab(without: list[tuple[str, int]]) -> str:
     return _joined(admin.detector_tab(Settings(), "", "", None, without))
 
 
+def test_the_photographer_and_licence_keep_their_spelling(tmp_path, source, monkeypatch):
+    settings = Settings(style="photo")
+    ctx = modes.context(
+        source(), REPO_ROOT / "assets/artwork", settings, namer("sci", "", tmp_path), PANEL
+    )
+    monkeypatch.setattr(modes, "subjects", lambda ctx: ["Turdus merula"])
+    rows = admin.subjects(ctx)
+    credit = rows[0][1]
+    assert credit and " · CC BY" in credit
+    assert credit in admin.species_html(rows, ctx.namer, None)
+    assert credit in admin.info(ctx, settings)
+
+
 def test_a_plate_with_a_citation_links_to_it(tmp_path):
     name_of = namer("sci", "", tmp_path)
     linked = admin.species_html([("Pica pica", "gould", "https://example.org/a")], name_of, None)

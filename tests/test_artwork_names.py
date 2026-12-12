@@ -217,6 +217,20 @@ def test_every_artwork_image_has_attribution():
     assert not missing, "artwork images without attribution:\n" + "\n".join(missing)
 
 
+def test_photo_plates_have_a_pose_and_individual_credits():
+    style = IMAGES / "photo"
+    listed = json.loads((style / MANIFEST).read_text())
+    for plate in _artwork(style):
+        if plate.parent.name != BIRDS:
+            continue
+        entry = listed[plate.relative_to(style).as_posix()]
+        assert entry["medium"] == "photo"
+        assert entry["pose"] in {"ground", "branch", "flight", "water"}
+        assert entry["direction"] in {"left", "right", "forward"}
+        assert entry["url"].startswith("https://")
+        assert entry["licence"] and entry["licence_url"].startswith("https://")
+
+
 def test_every_shipped_perch_names_a_known_region():
     """An untagged perch, or a misspelt region, drops out of every region quietly."""
     wrong = []
@@ -266,6 +280,19 @@ SMALL = {
     "classic/birds/periparus-ater-2.webp",
     "classic/birds/poecile-atricapillus.webp",
     "classic/birds/poecile-atricapillus-2.webp",
+    # Native crops from the largest available photographs. Do not upscale them.
+    "photo/birds/actitis-hypoleucos-2.webp",
+    "photo/birds/burhinus-grallarius-2.webp",
+    "photo/birds/corvus-coronoides-2.webp",
+    "photo/birds/cracticus-nigrogularis-2.webp",
+    "photo/birds/ocyphaps-lophotes-2.webp",
+    "photo/birds/platycercus-eximius-2.webp",
+    "photo/birds/rhipidura-leucophrys.webp",
+    "photo/birds/sericornis-frontalis.webp",
+    "photo/birds/thalasseus-bergii-2.webp",
+    "photo/birds/thalasseus-bergii.webp",
+    "photo/birds/trichoglossus-concinnus-2.webp",
+    "photo/birds/trichoglossus-moluccanus-2.webp",
 }
 
 
