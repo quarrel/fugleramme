@@ -87,6 +87,7 @@ RANKINGS = {
 }
 DEFAULT_RANKING = RANK_MOST_HEARD
 _ALPHA_CUTOFF = 24
+_PHOTO_GAP = 14  # per side at the 1200 px packing scale
 _OVERLAP_PX = 2  # erode the collision mask slightly so birds nestle into
 # each other's (invisible on paper) halos. No rotation:
 # it tilts the ground/water on birds drawn with terrain.
@@ -117,10 +118,11 @@ def _scaled(img: Image.Image, max_dim: int, flip: bool) -> Image.Image:
     return img.transpose(Image.Transpose.FLIP_LEFT_RIGHT) if flip else img
 
 
-def _footprint(alpha: Image.Image) -> np.ndarray:
-    """Opaque area as a bool array (True = keep clear), eroded so birds nestle
-    into each other's (invisible on paper) halos. Their bodies still can't."""
+def _footprint(alpha: Image.Image, *, photo: bool = False) -> np.ndarray:
+    """Only illustrations have a paper halo. Erosion loses thin photo details."""
     solid = np.asarray(alpha) > _ALPHA_CUTOFF
+    if photo:
+        return solid
     height, width = solid.shape
     # Eroded by a square: its rows, then its columns. The edge repeats outward, so a
     # bird that runs off its plate keeps its footprint up to the edge.
@@ -158,9 +160,11 @@ def _spaced(sprite: _Sprite, gap: int) -> _Sprite:
     )
 
 
-def _held(pin: _Pin, alpha: Image.Image, flip: bool) -> tuple[np.ndarray, tuple[int, int]]:
+def _held(
+    pin: _Pin, alpha: Image.Image, flip: bool, *, photo: bool
+) -> tuple[np.ndarray, tuple[int, int]]:
     """A pinned bird's footprint, and where the bird's own middle is on its art."""
-    art = _footprint(_scaled(alpha, pin.dim, flip))
+    art = _footprint(_scaled(alpha, pin.dim, flip), photo=photo)
     fx, fy = pin.centre
     return art, (round((1 - fx if flip else fx) * art.shape[1]), round(fy * art.shape[0]))
 
@@ -267,7 +271,11 @@ def _layout(
     to shrink too: a fixed-size name never yields, so a full page of them cannot
     converge at all. A `pin` comes first in `order`."""
     chosen = packing.layout_of(layout)
-    art, centre_at = _held(pin, alphas[pin.entry], flips[pin.entry]) if pin else (None, (0, 0))
+    art, centre_at = (
+        _held(pin, alphas[pin.entry], flips[pin.entry], photo=pin.entry in photos)
+        if pin
+        else (None, (0, 0))
+    )
 
     @cache  # one font per size. Only the size is packed; the draw pass re-rasterizes
     def font_at(px: int) -> ImageFont.FreeTypeFont:
@@ -302,13 +310,13 @@ def _layout(
             if pin and i == pin.entry:
                 return held(px)
             dim = max(24, int(base * shrink * weights[i]))
-            mask = _footprint(_scaled(alphas[i], dim, flips[i]))
+            mask = _footprint(_scaled(alphas[i], dim, flips[i]), photo=i in photos)
             if font_key:
                 bird = _with_label(i, dim, mask, label_of(px, i), round(px * 0.35))
             else:
                 bird = _Sprite(i, dim, mask)
             # Tight photographic cuts lack the paper border that separates illustrations.
-            return _spaced(bird, 10) if i in photos else bird
+            return _spaced(bird, _PHOTO_GAP) if i in photos else bird
 
         # Made as the packer takes them: a pack that fails never asks for the rest.
         sprites: Iterable[_Sprite] = (sprite(i) for i in order)

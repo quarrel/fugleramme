@@ -22,6 +22,52 @@ from fugleramme.render.packing import LAYOUTS
 from fugleramme.render.page import trim
 
 
+def test_photo_spacing_includes_thin_wingtips_and_the_spotlight():
+    alpha = Image.new("L", (80, 40))
+    alpha.paste(255, (0, 10, 36, 30))
+    alpha.paste(255, (36, 19, 80, 20))
+    assert not collage._footprint(alpha)[19, 79]
+    mask = collage._footprint(alpha, photo=True)
+    assert mask[19, 79]
+    gap = collage._PHOTO_GAP
+    spaced = collage._spaced(_Sprite(0, 80, mask), gap)
+    assert spaced.mask[19 + gap, -1]
+    pin = collage._Pin(0, 80, (0.5, 0.5))
+    held, _ = collage._held(pin, alpha, True, photo=True)
+    assert held[19, 0]
+
+
+def test_photo_wingtips_and_second_label_lines_keep_their_clearance():
+    alpha = Image.new("L", (160, 40))
+    alpha.paste(255, (0, 10, 40, 30))
+    alpha.paste(255, (40, 19, 160, 20))
+    name = "Little Raven\n(Corvus mellori)"
+    placed, px = collage._layout(
+        [name],
+        [alpha],
+        [0],
+        [1.0],
+        [False],
+        160,
+        500,
+        300,
+        "gentium",
+        16,
+        str,
+        "spiral",
+        photos=frozenset({0}),
+    )
+    assert placed is not None
+    [(bird, _, _)] = placed
+    gap = collage._PHOTO_GAP
+    x, y = bird.art_at
+    assert bird.mask[y + 19, x + 159 + gap]
+    assert bird.label_at is not None
+    left, top = bird.label_at
+    label = collage.text_mask(name, collage.fonts.load("gentium", px), False)
+    assert bird.mask[top + label.height - 1 + gap, left : left + bird.label_w].all()
+
+
 def test_only_the_outer_birds_turn_and_their_labels_follow():
     mask = np.ones((10, 12), dtype=bool)
     placed = [(_Sprite(i, 8, mask, (1, 0), (1, 8), 4), x, 0) for i, x in enumerate((0, 45, 88))]
@@ -124,8 +170,8 @@ def packs(monkeypatch):
     made: list[int] = []
     footprint = collage._footprint
 
-    def weighed(alpha):
-        mask = footprint(alpha)
+    def weighed(alpha, *, photo=False):
+        mask = footprint(alpha, photo=photo)
         made.append(int(mask.sum()))
         return mask
 
