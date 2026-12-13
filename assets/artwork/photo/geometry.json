@@ -121,14 +121,14 @@
  },
  "birds/alisterus-scapularis-2.webp": {
   "box": [
-   0.0939,
-   0.1755,
-   0.8131,
-   0.7367
+   0.23137713125845735,
+   0.27724118589743585,
+   0.759828552097429,
+   0.7691905448717948
   ],
   "cut": [
-   1086,
-   547
+   1200,
+   507
   ]
  },
  "birds/alisterus-scapularis.webp": {
@@ -227,6 +227,30 @@
    883
   ]
  },
+ "birds/anas-platyrhynchos-5.webp": {
+  "box": [
+   0.12013,
+   0.13566,
+   0.86899,
+   0.86664
+  ],
+  "cut": [
+   1200,
+   931
+  ]
+ },
+ "birds/anas-platyrhynchos-6.webp": {
+  "box": [
+   0.15304,
+   0.14023,
+   0.8464,
+   0.92866
+  ],
+  "cut": [
+   1051,
+   1200
+  ]
+ },
  "birds/anas-platyrhynchos.webp": {
   "box": [
    0,
@@ -261,6 +285,18 @@
   "cut": [
    1101,
    1007
+  ]
+ },
+ "birds/anthochaera-carunculata.webp": {
+  "box": [
+   0.47356,
+   0.00132,
+   0.76759,
+   0.99325
+  ],
+  "cut": [
+   1200,
+   855
   ]
  },
  "birds/anthochaera-chrysoptera.webp": {
@@ -349,14 +385,14 @@
  },
  "birds/burhinus-grallarius-2.webp": {
   "box": [
-   0.0,
-   0.0,
-   1.0,
+   0.21875,
+   0.12745098039215685,
+   0.78125,
    1.0
   ],
   "cut": [
-   288,
-   267
+   512,
+   306
   ]
  },
  "birds/burhinus-grallarius.webp": {
@@ -577,26 +613,26 @@
  },
  "birds/coracina-novaehollandiae-2.webp": {
   "box": [
-   0.0698,
-   0.0922,
-   0.9046,
-   0.9787
+   0.15033,
+   0.15994,
+   0.84872,
+   0.81246
   ],
   "cut": [
-   702,
-   564
+   900,
+   1200
   ]
  },
  "birds/coracina-novaehollandiae.webp": {
   "box": [
-   0.1589,
-   0.0492,
-   0.8734,
-   0.9292
+   0.08165,
+   0,
+   0.99686,
+   0.8039
   ],
   "cut": [
-   774,
-   1200
+   1200,
+   1123
   ]
  },
  "birds/cormobates-leucophaea.webp": {
@@ -637,14 +673,14 @@
  },
  "birds/corvus-mellori-2.webp": {
   "box": [
-   0.2175,
-   0.1607,
-   0.8558,
-   0.8956
+   0.3561811505507956,
+   0.13666627335299902,
+   0.8249449204406365,
+   0.6627303834808259
   ],
   "cut": [
    1200,
-   728
+   747
   ]
  },
  "birds/corvus-mellori.webp": {
@@ -685,14 +721,14 @@
  },
  "birds/cracticus-torquatus-2.webp": {
   "box": [
-   0.0409,
-   0.0506,
-   0.895,
-   0.9538
+   0.09961,
+   0.17941,
+   0.84425,
+   0.8196
   ],
   "cut": [
-   733,
-   909
+   1200,
+   688
   ]
  },
  "birds/cracticus-torquatus.webp": {
@@ -817,14 +853,14 @@
  },
  "birds/eolophus-roseicapilla-3.webp": {
   "box": [
-   0.27,
-   0.02357,
-   0.72,
-   0.91643
+   0.01762,
+   0,
+   0.96647,
+   0.98687
   ],
   "cut": [
-   850,
-   988
+   574,
+   1200
   ]
  },
  "birds/eolophus-roseicapilla.webp": {
@@ -937,14 +973,14 @@
  },
  "birds/fulica-atra-2.webp": {
   "box": [
-   0.13423,
-   0.1571,
-   0.79617,
-   0.9232
+   0.12703,
+   0.09202,
+   0.74959,
+   0.80278
   ],
   "cut": [
-   962,
-   573
+   1200,
+   887
   ]
  },
  "birds/fulica-atra-3.webp": {
@@ -1021,26 +1057,26 @@
  },
  "birds/grallina-cyanoleuca.webp": {
   "box": [
-   0.1535,
-   0.0966,
-   0.8158,
-   0.6966
+   0.0174,
+   0,
+   1,
+   0.89444
   ],
   "cut": [
-   912,
-   590
+   1200,
+   980
   ]
  },
  "birds/gymnorhina-tibicen-2.webp": {
   "box": [
-   0.24921,
-   0.2414,
-   0.73989,
-   0.8563
+   0.2651321370309951,
+   0.31214155069582505,
+   0.7454061990212072,
+   0.7375594433399602
   ],
   "cut": [
    1200,
-   348
+   492
   ]
  },
  "birds/gymnorhina-tibicen-3.webp": {
@@ -1319,6 +1355,18 @@
    1142
   ]
  },
+ "birds/ninox-boobook.webp": {
+  "box": [
+   0.30291,
+   0,
+   0.84097,
+   0.99899
+  ],
+  "cut": [
+   839,
+   986
+  ]
+ },
  "birds/numenius-phaeopus-2.webp": {
   "box": [
    0.2083,
@@ -1369,14 +1417,14 @@
  },
  "birds/ocyphaps-lophotes-2.webp": {
   "box": [
-   0.0,
-   0.0,
-   1.0,
-   1.0
+   0.14222873900293256,
+   0.1303780964797914,
+   0.8621700879765396,
+   0.8683181225554107
   ],
   "cut": [
-   491,
-   566
+   682,
+   767
   ]
  },
  "birds/ocyphaps-lophotes.webp": {
@@ -1403,6 +1451,30 @@
    1129
   ]
  },
+ "birds/pachycephala-pectoralis.webp": {
+  "box": [
+   0.20276,
+   0.00289,
+   0.99354,
+   0.99745
+  ],
+  "cut": [
+   1200,
+   1074
+  ]
+ },
+ "birds/pachycephala-rufiventris.webp": {
+  "box": [
+   0.00122,
+   0.00133,
+   0.89333,
+   0.78405
+  ],
+  "cut": [
+   1200,
+   834
+  ]
+ },
  "birds/pandion-haliaetus-2.webp": {
   "box": [
    0.0894,
@@ -1425,6 +1497,54 @@
   "cut": [
    1197,
    1109
+  ]
+ },
+ "birds/pardalotus-punctatus.webp": {
+  "box": [
+   0.22439,
+   0,
+   0.98792,
+   0.82486
+  ],
+  "cut": [
+   1200,
+   1128
+  ]
+ },
+ "birds/pardalotus-striatus.webp": {
+  "box": [
+   0.00235,
+   0.00246,
+   0.99267,
+   0.94002
+  ],
+  "cut": [
+   1200,
+   919
+  ]
+ },
+ "birds/passer-domesticus-2.webp": {
+  "box": [
+   0.04256,
+   0.02458,
+   0.93838,
+   0.97104
+  ],
+  "cut": [
+   1200,
+   808
+  ]
+ },
+ "birds/passer-domesticus.webp": {
+  "box": [
+   0.18168,
+   0.00204,
+   0.80267,
+   0.99458
+  ],
+  "cut": [
+   1200,
+   891
   ]
  },
  "birds/pelecanus-conspicillatus-2.webp": {
@@ -1499,6 +1619,30 @@
    857
   ]
  },
+ "birds/phaps-chalcoptera.webp": {
+  "box": [
+   0.18728,
+   0,
+   0.88663,
+   1
+  ],
+  "cut": [
+   1200,
+   809
+  ]
+ },
+ "birds/philemon-corniculatus.webp": {
+  "box": [
+   0.1263,
+   0.0006,
+   0.91722,
+   0.989
+  ],
+  "cut": [
+   1200,
+   1135
+  ]
+ },
  "birds/platalea-regia-2.webp": {
   "box": [
    0.1604,
@@ -1521,6 +1665,18 @@
   "cut": [
    1092,
    1102
+  ]
+ },
+ "birds/platycercus-elegans.webp": {
+  "box": [
+   0.33369,
+   0.0009,
+   0.99409,
+   0.98736
+  ],
+  "cut": [
+   1200,
+   657
   ]
  },
  "birds/platycercus-eximius-2.webp": {
@@ -1573,14 +1729,14 @@
  },
  "birds/porphyrio-melanotus-2.webp": {
   "box": [
-   0.0948,
-   0.0892,
-   0.9009,
-   0.8058
+   0.03055,
+   0.03412,
+   0.88716,
+   0.841
   ],
   "cut": [
-   949,
-   762
+   1200,
+   936
   ]
  },
  "birds/porphyrio-melanotus.webp": {
@@ -1621,14 +1777,14 @@
  },
  "birds/rhipidura-albiscapa-2.webp": {
   "box": [
-   0.1536,
-   0.1447,
-   0.9345,
-   0.8818
+   0.12823,
+   0.07218,
+   0.9062,
+   0.84776
   ],
   "cut": [
-   840,
-   795
+   1200,
+   867
   ]
  },
  "birds/rhipidura-albiscapa.webp": {
@@ -1715,16 +1871,28 @@
    344
   ]
  },
- "birds/strepera-graculina-2.webp": {
+ "birds/spilopelia-chinensis.webp": {
   "box": [
-   0.0539,
-   0.0394,
-   0.9596,
-   0.9369
+   0.00467,
+   0,
+   0.95532,
+   0.99351
   ],
   "cut": [
-   742,
-   634
+   1190,
+   974
+  ]
+ },
+ "birds/strepera-graculina-2.webp": {
+  "box": [
+   0.16128291517323776,
+   0.16112892561983472,
+   0.9641854241338113,
+   0.9448961432506887
+  ],
+  "cut": [
+   837,
+   726
   ]
  },
  "birds/strepera-graculina.webp": {
@@ -1813,14 +1981,14 @@
  },
  "birds/trichoglossus-concinnus-2.webp": {
   "box": [
-   0.1421,
-   0.0678,
-   0.8663,
-   0.7669
+   0.33072690288713913,
+   0.36899737991266374,
+   0.6719182414698163,
+   0.7292323144104804
   ],
   "cut": [
-   359,
-   236
+   762,
+   458
   ]
  },
  "birds/trichoglossus-concinnus.webp": {
@@ -1837,14 +2005,14 @@
  },
  "birds/trichoglossus-moluccanus-2.webp": {
   "box": [
-   0.1381,
-   0.08127,
-   0.8166,
-   0.80803
+   0.04709,
+   0.00793,
+   0.9697,
+   0.99654
   ],
   "cut": [
-   507,
-   569
+   1200,
+   724
   ]
  },
  "birds/trichoglossus-moluccanus-3.webp": {
@@ -1869,6 +2037,18 @@
   "cut": [
    1200,
    752
+  ]
+ },
+ "birds/trichoglossus-moluccanus-5.webp": {
+  "box": [
+   0.03448,
+   0.1176,
+   0.98882,
+   0.92336
+  ],
+  "cut": [
+   1200,
+   618
   ]
  },
  "birds/trichoglossus-moluccanus.webp": {
@@ -1931,6 +2111,42 @@
    664
   ]
  },
+ "birds/tyto-alba.webp": {
+  "box": [
+   0.14185,
+   0.14086,
+   0.91118,
+   0.82465
+  ],
+  "cut": [
+   1200,
+   599
+  ]
+ },
+ "birds/tyto-javanica-2.webp": {
+  "box": [
+   0.13878,
+   0.02288,
+   0.86063,
+   0.83688
+  ],
+  "cut": [
+   1200,
+   1056
+  ]
+ },
+ "birds/tyto-javanica.webp": {
+  "box": [
+   0.0108,
+   0.00057,
+   0.80619,
+   0.81538
+  ],
+  "cut": [
+   651,
+   1200
+  ]
+ },
  "birds/vanellus-miles-2.webp": {
   "box": [
    0.1627,
@@ -1957,14 +2173,14 @@
  },
  "birds/zanda-funerea-2.webp": {
   "box": [
-   0.0428,
-   0.0276,
-   0.9897,
-   0.9724
+   0.054038284648850216,
+   0.34208056265984654,
+   0.7408203231821007,
+   0.9552340153452684
   ],
   "cut": [
-   1167,
-   1015
+   1200,
+   1166
   ]
  },
  "birds/zanda-funerea.webp": {
